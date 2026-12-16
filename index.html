@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Spinzo — Spin & Earn</title>
   <style>
+    /* ========== GLOBAL & VARIABLES ========== */
     :root {
       --purple-deep: #2b0b4a;
       --purple-mid: #4a1a7a;
@@ -21,25 +22,28 @@
       --font: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body { touch-action: manipulation; overflow-x: hidden; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     body {
       font-family: var(--font);
       background: radial-gradient(ellipse at 50% 0%, #4a1a7a 0%, #1a042e 70%, #0d0118 100%);
       min-height: 100vh;
-      min-height: 100dvh;
       color: var(--white);
       display: flex;
       justify-content: center;
       align-items: flex-start;
       padding: 14px;
-      padding-bottom: max(24px, env(safe-area-inset-bottom));
+      overflow-x: hidden;
     }
 
     a { text-decoration: none; color: inherit; }
-    button, .action-card, .select-chip { touch-action: manipulation; user-select: none; }
 
+    /* ========== CONTAINERS ========== */
     .app-container {
       width: 100%;
       max-width: 420px;
@@ -47,7 +51,7 @@
       flex-direction: column;
       gap: 14px;
       padding-bottom: 30px;
-      animation: fadeIn 0.35s ease;
+      animation: fadeIn 0.4s ease;
     }
 
     #loginContainer {
@@ -63,310 +67,845 @@
       backdrop-filter: blur(14px);
       margin-top: 4vh;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-      animation: fadeIn 0.35s ease;
+      animation: fadeIn 0.4s ease;
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(12px); }
+      from { opacity: 0; transform: translateY(16px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .brand-header { text-align: center; margin-bottom: 4px; }
+    /* ========== BRANDING & LOGO ========== */
+    .brand-header {
+      text-align: center;
+      margin-bottom: 4px;
+    }
 
     .spinzo-logo-svg {
-      width: 190px; height: auto; margin: 0 auto 6px; display: block;
+      width: 190px;
+      height: auto;
+      margin: 0 auto 6px;
+      display: block;
       filter: drop-shadow(0 0 18px rgba(255, 215, 0, 0.35));
     }
 
     .brand-header .tagline {
-      font-size: 0.85rem; color: var(--gold); letter-spacing: 0.6px; font-weight: 600; text-transform: uppercase;
+      font-size: 0.85rem;
+      color: var(--gold);
+      letter-spacing: 0.6px;
+      font-weight: 600;
+      text-transform: uppercase;
     }
 
-    .login-title { font-size: 1.2rem; font-weight: 800; text-align: center; color: var(--white); margin-bottom: 2px; }
+    /* ========== LOGIN FORM ========== */
+    .login-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      text-align: center;
+      color: var(--white);
+      margin-bottom: 2px;
+    }
 
-    .input-group { display: flex; flex-direction: column; gap: 5px; }
-    .input-group label { font-size: 0.75rem; color: var(--text-dim); font-weight: 600; margin-left: 4px; }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .input-group label {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      font-weight: 600;
+      margin-left: 4px;
+    }
+
     .input-group input {
-      width: 100%; padding: 12px 14px; border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(0, 0, 0, 0.35);
-      color: var(--white); font-size: 16px; outline: none;
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(0, 0, 0, 0.35);
+      color: var(--white);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .input-group input:focus { border-color: var(--gold); }
 
-    .forgot-password { text-align: right; font-size: 0.75rem; color: var(--gold); cursor: pointer; margin-top: -4px; text-decoration: underline; }
+    .input-group input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.15);
+    }
+
+    .forgot-password {
+      text-align: right;
+      font-size: 0.75rem;
+      color: var(--gold);
+      cursor: pointer;
+      margin-top: -4px;
+      text-decoration: underline;
+    }
 
     .auth-btn {
-      width: 100%; min-height: 46px; padding: 13px; border: none; border-radius: 12px;
-      font-weight: 700; font-size: 0.95rem; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.12s, opacity 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
     }
+
+    .auth-btn:active:not(:disabled) { transform: scale(0.98); }
     .auth-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    .btn-primary { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #1a042e; box-shadow: 0 6px 20px rgba(255, 215, 0, 0.35); }
-    .btn-google { background: #ffffff; color: #222222; border: 1px solid #dddddd; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #1a042e;
+      box-shadow: 0 6px 20px rgba(255, 215, 0, 0.35);
+    }
 
-    .divider { display: flex; align-items: center; text-align: center; color: var(--text-dim); font-size: 0.78rem; margin: 2px 0; }
-    .divider::before, .divider::after { content: ''; flex: 1; border-bottom: 1px solid rgba(255, 255, 255, 0.15); }
+    .btn-google {
+      background: #ffffff;
+      color: #222222;
+      border: 1px solid #dddddd;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.78rem;
+      margin: 2px 0;
+      letter-spacing: 0.5px;
+    }
+
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
     .divider::before { margin-right: 10px; }
     .divider::after { margin-left: 10px; }
 
-    .toggle-auth-text { text-align: center; font-size: 0.85rem; color: var(--text-light); margin-top: 2px; }
-    .toggle-auth-text span { color: var(--gold); font-weight: 700; cursor: pointer; text-decoration: underline; }
-
-    .admin-footer-link { text-align: center; font-size: 0.72rem; color: var(--text-dim); margin-top: 4px; }
-    .admin-footer-link a { color: var(--gold); text-decoration: underline; font-weight: 700; }
-
-    .top-bar {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      background: var(--card-bg); border: 1px solid var(--card-border);
-      border-radius: var(--radius); padding: 10px 12px; backdrop-filter: blur(12px);
+    .toggle-auth-text {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-light);
+      margin-top: 2px;
     }
 
-    .user-greeting { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+    .toggle-auth-text span {
+      color: var(--gold);
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* ========== TOP BAR ========== */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      backdrop-filter: blur(12px);
+    }
+
+    .user-greeting {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
 
     .user-avatar {
-      width: 36px; height: 36px; border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
       background: linear-gradient(135deg, #ffd700, #7c3aed);
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 800; color: #1a042e; font-size: 0.9rem; flex-shrink: 0;
-      overflow: hidden; border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #1a042e;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      overflow: hidden;
+      border: 2px solid var(--gold);
     }
-    .user-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+    .user-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
 
     .user-info-text { min-width: 0; }
-    .user-greeting .greet-name { font-size: 0.85rem; font-weight: 700; color: var(--white); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .user-greeting .greet-sub { font-size: 0.68rem; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .top-right-group { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
-
-    .points-badge {
-      display: flex; align-items: center; gap: 4px;
-      background: linear-gradient(135deg, #ffd700, #e6a800);
-      color: #1a042e; padding: 6px 9px; border-radius: 50px;
-      font-weight: 800; font-size: 0.8rem; box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+    .user-greeting .greet-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--white);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .admin-btn-top {
-      background: rgba(255, 215, 0, 0.15); border: 1px solid rgba(255, 215, 0, 0.5);
-      color: var(--gold); padding: 6px 8px; border-radius: 10px; font-weight: 700; font-size: 0.65rem; cursor: pointer;
+    .user-greeting .greet-sub {
+      font-size: 0.68rem;
+      color: var(--text-dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-right-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .points-badge {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: linear-gradient(135deg, #ffd700, #e6a800);
+      color: #1a042e;
+      padding: 6px 10px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
     }
 
     .logout-btn-top {
-      background: rgba(255, 77, 141, 0.18); border: 1px solid rgba(255, 77, 141, 0.55);
-      color: #ff8fb8; padding: 6px 8px; border-radius: 10px; font-weight: 700; font-size: 0.65rem; cursor: pointer;
+      background: rgba(255, 77, 141, 0.18);
+      border: 1px solid rgba(255, 77, 141, 0.55);
+      color: #ff8fb8;
+      padding: 6px 9px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.68rem;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.12s;
     }
 
-    .wheel-section { display: flex; flex-direction: column; align-items: center; position: relative; padding: 4px 0; }
-    .wheel-wrapper { position: relative; width: 316px; height: 316px; max-width: 86vw; max-height: 86vw; display: flex; justify-content: center; align-items: center; }
+    .logout-btn-top:active {
+      transform: scale(0.94);
+      background: rgba(255, 77, 141, 0.35);
+    }
+
+    /* ========== WHEEL SECTION ========== */
+    .wheel-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      padding: 4px 0;
+    }
+
+    .wheel-wrapper {
+      position: relative;
+      width: 316px;
+      height: 316px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
 
     .wheel-pointer {
-      position: absolute; top: -4px; left: 50%; transform: translateX(-50%);
-      width: 0; height: 0; border-left: 16px solid transparent; border-right: 16px solid transparent;
-      border-top: 30px solid #ef4444; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.75)); z-index: 15;
-    }
-    .wheel-pointer::after {
-      content: ''; position: absolute; top: -32px; left: -10px; width: 20px; height: 20px;
-      border-radius: 50%; background: radial-gradient(circle, #fff6a9, #ffd700);
-      border: 2px solid #b91c1c; box-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 16px solid transparent;
+      border-right: 16px solid transparent;
+      border-top: 30px solid #ef4444;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.75));
+      z-index: 15;
     }
 
-    canvas#wheelCanvas { width: 100%; height: 100%; display: block; filter: drop-shadow(0 0 25px rgba(255, 215, 0, 0.45)); }
+    .wheel-pointer::after {
+      content: '';
+      position: absolute;
+      top: -32px;
+      left: -10px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff6a9, #ffd700);
+      border: 2px solid #b91c1c;
+      box-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+    }
+
+    canvas#wheelCanvas {
+      width: 316px;
+      height: 316px;
+      display: block;
+      filter: drop-shadow(0 0 25px rgba(255, 215, 0, 0.45));
+    }
 
     .spin-btn-overlay {
-      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-      width: 82px; height: 82px; border-radius: 50%;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
       background: radial-gradient(circle at 35% 30%, #a855f7, #6d28d9, #4c1d95);
-      border: 4px solid var(--gold); color: var(--gold); font-weight: 800; font-size: 0.88rem;
-      letter-spacing: 0.8px; cursor: pointer; z-index: 10;
+      border: 4px solid var(--gold);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 0.88rem;
+      letter-spacing: 0.8px;
+      cursor: pointer;
       box-shadow: 0 0 25px rgba(168, 85, 247, 0.9), inset 0 0 15px rgba(0, 0, 0, 0.4);
-      display: flex; align-items: center; justify-content: center; flex-direction: column; line-height: 1.2;
+      transition: transform 0.15s, box-shadow 0.15s;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      line-height: 1.2;
     }
-    .spin-btn-overlay:disabled { opacity: 0.7; cursor: not-allowed; }
 
-    .action-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; width: 100%; }
+    .spin-btn-overlay:active:not(:disabled) {
+      transform: translate(-50%, -50%) scale(0.93);
+    }
+
+    .spin-btn-overlay:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    /* ========== ACTION BUTTONS GRID ========== */
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      width: 100%;
+    }
 
     .action-card {
-      background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px;
-      padding: 13px 8px; text-align: center; cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; gap: 5px;
-      backdrop-filter: blur(8px); min-height: 76px; justify-content: center;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 13px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.15s, border-color 0.15s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      backdrop-filter: blur(8px);
+      user-select: none;
     }
-    .action-card:active { background: rgba(255, 255, 255, 0.15); border-color: var(--gold); }
+
+    .action-card:active {
+      transform: scale(0.96);
+      background: rgba(255, 255, 255, 0.15);
+      border-color: var(--gold);
+    }
+
     .action-card .icon { font-size: 1.55rem; line-height: 1; }
     .action-card .label { font-size: 0.72rem; font-weight: 600; color: var(--text-light); }
     .action-card .sub-label { font-size: 0.62rem; color: var(--gold); font-weight: 700; }
 
-    .bottom-ad-section { width: 100%; margin-top: 4px; }
-
-    .ad-disclosure {
-      font-size: 0.62rem; color: var(--text-dim); text-align: center; margin-bottom: 5px; letter-spacing: 0.4px;
+    /* ========== BOTTOM ADSTERRA VIDEO BANNER AD SLOT ========== */
+    .bottom-ad-section {
+      width: 100%;
+      margin-top: 4px;
     }
 
     .adsterra-banner-link {
-      display: block; position: relative; width: 100%; border-radius: 16px; overflow: hidden;
-      border: 1.5px solid rgba(255, 215, 0, 0.75);
+      display: block;
+      position: relative;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid var(--gold);
       background: linear-gradient(120deg, #1b0933 0%, #4a147a 50%, #1b0933 100%);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); cursor: pointer;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55), 0 0 18px rgba(255, 215, 0, 0.25);
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s;
     }
-    .adsterra-banner-link:active { border-color: var(--gold); }
 
-    .ad-banner-inner { display: flex; align-items: center; justify-content: space-between; padding: 13px 14px; gap: 10px; }
-    .ad-banner-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .adsterra-banner-link::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+      animation: adShimmer 2.6s infinite;
+      pointer-events: none;
+    }
+
+    @keyframes adShimmer {
+      0% { left: -100%; }
+      100% { left: 160%; }
+    }
+
+    .adsterra-banner-link:active {
+      transform: scale(0.98);
+      box-shadow: 0 0 25px rgba(255, 215, 0, 0.55);
+    }
+
+    .ad-banner-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 14px;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .ad-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
     .ad-banner-graphic {
-      width: 44px; height: 44px; border-radius: 12px;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
       background: linear-gradient(135deg, #ff4d8d, #ffd700);
-      display: flex; align-items: center; justify-content: center; font-size: 1.35rem; flex-shrink: 0;
-    }
-    .ad-banner-copy { min-width: 0; }
-    .ad-banner-tag { font-size: 0.56rem; text-transform: uppercase; letter-spacing: 0.7px; color: #ffb3d1; font-weight: 800; margin-bottom: 2px; }
-    .ad-banner-headline { font-size: 0.88rem; font-weight: 800; color: var(--white); line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .ad-banner-subtext { font-size: 0.68rem; color: var(--text-dim); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .ad-banner-cta {
-      background: linear-gradient(135deg, #ffd700, #ff9900); color: #1a042e;
-      font-weight: 800; font-size: 0.68rem; padding: 8px 11px; border-radius: 50px; flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(255, 77, 141, 0.5);
+      animation: pulseGold 1.3s infinite;
     }
 
-    .modal-overlay {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.88);
-      backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center;
-      z-index: 100; padding: 16px;
+    .ad-banner-copy { min-width: 0; }
+
+    .ad-banner-tag {
+      font-size: 0.57rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #ffb3d1;
+      font-weight: 800;
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
     }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22c55e;
+      display: inline-block;
+      box-shadow: 0 0 6px #22c55e;
+    }
+
+    .ad-banner-headline {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ad-banner-subtext {
+      font-size: 0.7rem;
+      color: var(--gold);
+      font-weight: 600;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ad-banner-pulse {
+      background: linear-gradient(135deg, #ffd700, #ff9900);
+      color: #1a042e;
+      font-weight: 900;
+      font-size: 0.68rem;
+      padding: 8px 11px;
+      border-radius: 50px;
+      flex-shrink: 0;
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.65);
+      animation: pulseGold 1.2s infinite;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    @keyframes pulseGold {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    /* ========== MODALS ========== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 18px;
+    }
+
     .modal-overlay.hidden { display: none; }
 
     .modal-box {
       background: linear-gradient(160deg, #3b1566, #1f0838);
-      border: 2px solid var(--gold); border-radius: 24px;
-      padding: 20px 16px; width: 100%; max-width: 360px;
-      text-align: center; box-shadow: 0 0 50px rgba(255, 215, 0, 0.3);
-      max-height: 90dvh; overflow-y: auto;
+      border: 2px solid var(--gold);
+      border-radius: 24px;
+      padding: 20px 16px;
+      width: 100%;
+      max-width: 360px;
+      text-align: center;
+      box-shadow: 0 0 50px rgba(255, 215, 0, 0.3);
+      max-height: 92vh;
+      overflow-y: auto;
     }
 
     .modal-box h3 { font-size: 1.08rem; color: var(--gold); margin-bottom: 6px; }
     .modal-box p { font-size: 0.82rem; color: var(--text-light); margin-bottom: 12px; line-height: 1.4; }
 
-    .modal-input {
-      width: 100%; padding: 12px 14px; border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(0, 0, 0, 0.3);
-      color: var(--white); font-size: 16px; margin-bottom: 10px; outline: none; text-align: center;
+    .ad-progress-container {
+      width: 100%;
+      height: 9px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 10px 0 8px;
     }
+
+    .ad-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), #ffaa00);
+      border-radius: 10px;
+      transition: width 0.25s ease;
+    }
+
+    .ad-timer-text {
+      font-size: 0.78rem;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 10px;
+      min-height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+      line-height: 1.3;
+    }
+
+    .ad-timer-warning {
+      color: #ff6b9d;
+    }
+
+    /* Ad unit inside modal */
+    .modal-ad-bottom-slot {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.18);
+    }
+
+    .modal-ad-card {
+      display: block;
+      background: linear-gradient(125deg, #230b42, #4c1d95, #230b42);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 13px 11px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    .modal-ad-card:active {
+      transform: scale(0.98);
+    }
+
+    .modal-ad-badge-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .modal-ad-badge {
+      background: #ff4d8d;
+      color: #fff;
+      font-size: 0.56rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 50px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .modal-ad-required-pill {
+      font-size: 0.6rem;
+      font-weight: 800;
+      color: var(--gold);
+      background: rgba(0, 0, 0, 0.45);
+      padding: 3px 8px;
+      border-radius: 50px;
+      border: 1px solid rgba(255, 215, 0, 0.4);
+    }
+
+    .modal-ad-body {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-ad-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ffd700, #ff4d8d);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+    }
+
+    .modal-ad-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .modal-ad-sub {
+      font-size: 0.72rem;
+      color: var(--text-light);
+      margin-top: 2px;
+    }
+
+    .claim-locked-box {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--text-dim);
+      padding: 11px;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .modal-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(0, 0, 0, 0.3);
+      color: var(--white);
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+      outline: none;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+
     .modal-input:focus { border-color: var(--gold); }
 
     .modal-btn {
-      display: block; padding: 12px 18px; border: none; border-radius: 50px;
-      font-weight: 700; font-size: 0.86rem; cursor: pointer; width: 100%; text-align: center;
+      display: block;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      width: 100%;
+      text-align: center;
     }
+
     .modal-btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .modal-btn-close { background: rgba(255, 255, 255, 0.15); color: var(--white); margin-top: 8px; }
     .modal-btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-dark)); color: #1a042e; }
 
     .referral-code-display {
-      font-size: 1.5rem; font-weight: 800; color: var(--gold); letter-spacing: 3px;
-      margin: 8px 0 12px; padding: 10px; background: rgba(0, 0, 0, 0.25);
-      border-radius: 12px; border: 1px dashed rgba(255, 215, 0, 0.4);
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 3px;
+      margin: 8px 0 12px;
+      padding: 10px;
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 12px;
+      border: 1px dashed rgba(255, 215, 0, 0.4);
     }
-    .referral-divider { border: 0; border-top: 1px solid rgba(255, 255, 255, 0.12); margin: 14px 0; }
 
-    .method-selector { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-    .tier-selector { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .referral-divider {
+      border: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      margin: 14px 0;
+    }
+
+    /* Withdrawal Method & Tier Selectors */
+    .method-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tier-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
 
     .select-chip {
-      background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 12px; padding: 10px 6px; color: var(--text-light);
-      font-size: 0.72rem; font-weight: 700; cursor: pointer; text-align: center;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 10px 6px;
+      color: var(--text-light);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
     }
+
     .select-chip.active {
       background: linear-gradient(135deg, rgba(255, 215, 0, 0.25), rgba(168, 85, 247, 0.35));
-      border-color: var(--gold); color: var(--gold);
-    }
-    .select-chip .chip-sub { display: block; font-size: 0.62rem; font-weight: 600; color: var(--text-dim); margin-top: 2px; }
-    .select-chip.active .chip-sub { color: var(--white); }
-
-    .section-label { font-size: 0.72rem; color: var(--text-dim); font-weight: 700; text-align: left; margin: 0 0 6px 4px; }
-
-    .history-list { text-align: left; max-height: 190px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
-    .history-card {
-      background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.14);
-      border-radius: 12px; padding: 10px 12px; font-size: 0.76rem;
-    }
-    .history-code {
-      display: inline-block; margin-top: 4px; padding: 4px 8px;
-      border-radius: 8px; background: rgba(255,215,0,0.18);
-      border: 1px dashed var(--gold); color: var(--gold); font-family: monospace; font-weight: 800;
+      border-color: var(--gold);
+      color: var(--gold);
+      box-shadow: 0 0 12px rgba(255, 215, 0, 0.25);
     }
 
-    /* Watch & Earn Modal Ad Box */
-    .watch-ad-link {
+    .select-chip .chip-sub {
       display: block;
-      background: linear-gradient(125deg, #230b42, #4c1d95, #230b42);
-      border: 2px solid var(--gold);
-      border-radius: 16px;
-      padding: 14px 12px;
-      margin: 12px 0;
+      font-size: 0.62rem;
+      font-weight: 600;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    .select-chip.active .chip-sub {
+      color: var(--white);
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      font-weight: 700;
       text-align: left;
-      cursor: pointer;
-    }
-    .watch-ad-link:active { transform: scale(0.98); }
-    .watch-progress-wrap {
-      width: 100%; height: 10px; background: rgba(255,255,255,0.15);
-      border-radius: 10px; overflow: hidden; margin: 10px 0 8px;
-    }
-    .watch-progress-bar {
-      height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), #ff9900);
-      border-radius: 10px;
-    }
-    .watch-status-text {
-      font-size: 0.8rem; color: var(--gold); font-weight: 700; margin-bottom: 10px; min-height: 22px;
+      margin: 0 0 6px 4px;
     }
 
-    /* Dev Panel */
-    .dev-panel {
-      position: fixed; bottom: 10px; left: 10px; right: 10px; max-width: 420px; margin: 0 auto;
-      background: #120321; border: 1px solid #7c3aed; border-radius: 14px; padding: 12px;
-      z-index: 500; font-family: monospace; font-size: 0.7rem; color: #e0d4f5;
-      box-shadow: 0 10px 35px rgba(0,0,0,0.8);
-    }
-    .dev-panel.hidden { display: none; }
-    .dev-header { display: flex; justify-content: space-between; align-items: center; color: var(--gold); font-weight: 800; margin-bottom: 6px; font-size: 0.75rem; }
-    .dev-row { margin-bottom: 3px; word-break: break-word; }
-    .dev-disclaimer { margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,0.15); color: #ff8fb8; font-size: 0.65rem; }
-
+    /* ========== TOAST & LOADER ========== */
     .toast-container {
-      position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
-      z-index: 999; display: flex; flex-direction: column; gap: 8px;
-      align-items: center; pointer-events: none; width: 90%; max-width: 360px;
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+      pointer-events: none;
+      width: 90%;
+      max-width: 360px;
     }
+
     .toast {
-      background: linear-gradient(135deg, #3b1566, #1f0838); border: 1px solid var(--gold);
-      color: var(--white); padding: 11px 16px; border-radius: 16px;
-      font-size: 0.8rem; font-weight: 600; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+      background: linear-gradient(135deg, #3b1566, #1f0838);
+      border: 1px solid var(--gold);
+      color: var(--white);
+      padding: 11px 16px;
+      border-radius: 16px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
       text-align: center;
+      animation: toastIn 0.3s ease-out;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(-20px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .app-loader {
-      position: fixed; inset: 0; background: #0d0118; display: flex;
-      flex-direction: column; align-items: center; justify-content: center;
-      z-index: 9999; transition: opacity 0.35s;
+      position: fixed;
+      inset: 0;
+      background: #0d0118;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.4s;
     }
+
     .app-loader.hidden { opacity: 0; pointer-events: none; }
+
     .loader-spinner {
-      width: 48px; height: 48px; border: 4px solid rgba(255, 215, 0, 0.2);
-      border-top-color: var(--gold); border-radius: 50%;
-      animation: spin 0.8s linear infinite; margin-bottom: 14px;
+      width: 50px;
+      height: 50px;
+      border: 4px solid rgba(255, 215, 0, 0.2);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-bottom: 16px;
     }
+
     @keyframes spin { to { transform: rotate(360deg); } }
+
     .loader-text { color: var(--text-dim); font-size: 0.85rem; letter-spacing: 1px; }
+
+    @media (max-width: 380px) {
+      .wheel-wrapper, canvas#wheelCanvas { width: 280px; height: 280px; }
+      .spin-btn-overlay { width: 72px; height: 72px; font-size: 0.8rem; }
+    }
   </style>
 </head>
 <body>
 
+  <!-- ===== APP LOADER ===== -->
   <div class="app-loader" id="appLoader">
     <div class="loader-spinner"></div>
     <div class="loader-text" id="loaderText">Connecting to Spinzo…</div>
   </div>
 
+  <!-- ===== TOASTS ===== -->
   <div class="toast-container" id="toastContainer"></div>
 
-  <!-- ===== LOGIN / SIGN UP ===== -->
+  <!-- ========================================== -->
+  <!-- ===== LOGIN / SIGN UP CONTAINER ========== -->
+  <!-- ========================================== -->
   <div id="loginContainer">
     <div class="brand-header">
       <svg class="spinzo-logo-svg" viewBox="0 0 320 130" xmlns="http://www.w3.org/2000/svg">
@@ -431,14 +970,13 @@
     <div class="toggle-auth-text">
       <span id="toggleAuthMode">Don't have an account? Sign Up</span>
     </div>
-
-    <div class="admin-footer-link">
-      Admin? <a href="admin.html">Open Admin Panel →</a> • <span id="devToggleLink" style="cursor:pointer;text-decoration:underline;">Diagnostics</span>
-    </div>
   </div>
 
-  <!-- ===== MAIN APP ===== -->
+  <!-- ========================================== -->
+  <!-- ===== MAIN APP CONTAINER ================= -->
+  <!-- ========================================== -->
   <div class="app-container" id="appContainer">
+    <!-- Top Bar with Top-Right Logout Button -->
     <div class="top-bar">
       <div class="user-greeting">
         <div class="user-avatar" id="userAvatar">S</div>
@@ -452,11 +990,11 @@
           <span class="coin-icon">🪙</span>
           <span id="pointsDisplay">0</span>
         </div>
-        <a class="admin-btn-top" href="admin.html" title="Admin Panel">Admin</a>
         <button type="button" class="logout-btn-top" id="logoutBtn" title="Log out">Logout</button>
       </div>
     </div>
 
+    <!-- Wheel -->
     <div class="wheel-section">
       <div class="wheel-wrapper">
         <div class="wheel-pointer"></div>
@@ -468,17 +1006,17 @@
       </div>
     </div>
 
-    <!-- 3 Action Options: Watch & Earn (5rs/ad), Refer (25 pts), Withdraw -->
+    <!-- 3 Action Options -->
     <div class="action-grid">
-      <div class="action-card" id="btnWatchEarn">
+      <div class="action-card" id="btnWatchAd">
         <span class="icon">📺</span>
-        <span class="label">Watch & Earn</span>
-        <span class="sub-label">₹5/ad</span>
+        <span class="label">Watch Ad</span>
+        <span class="sub-label">+5 pts</span>
       </div>
       <div class="action-card" id="btnRefer">
-        <span class="icon">🤝</span>
+        <span class="icon">🎁</span>
         <span class="label">Refer & Earn</span>
-        <span class="sub-label">+25 pts</span>
+        <span class="sub-label">+100 pts</span>
       </div>
       <div class="action-card" id="btnWithdraw">
         <span class="icon">💸</span>
@@ -487,70 +1025,81 @@
       </div>
     </div>
 
-    <!-- Passive Sponsored Banner -->
+    <!-- Bottom Adsterra Video Ad Banner -->
     <div class="bottom-ad-section">
-      <div class="ad-disclosure">Advertisement • Voluntary Sponsored Offer</div>
       <a class="adsterra-banner-link"
          href="https://asiafilm.org/4/94daead064cfcc0980e46bb04a2eed5c"
          target="_blank"
-         rel="noopener noreferrer sponsored"
+         rel="noopener noreferrer"
          id="bottomBannerAd">
         <div class="ad-banner-inner">
           <div class="ad-banner-left">
-            <div class="ad-banner-graphic">🌐</div>
+            <div class="ad-banner-graphic" id="bannerAdIcon">▶️</div>
             <div class="ad-banner-copy">
-              <div class="ad-banner-tag">Sponsored Advertisement</div>
-              <div class="ad-banner-headline">Explore Partner Offer</div>
-              <div class="ad-banner-subtext">Opens sponsor site in a new tab</div>
+              <div class="ad-banner-tag">
+                <span class="live-dot"></span>
+                Sponsored Video Ad • Tap to Watch
+              </div>
+              <div class="ad-banner-headline" id="bannerAdHeadline">Watch Free Movies & Exclusive Shows</div>
+              <div class="ad-banner-subtext" id="bannerAdSub">👆 Tap here to open & watch sponsored ad</div>
             </div>
           </div>
-          <span class="ad-banner-cta">Open ↗</span>
+          <span class="ad-banner-pulse" id="bannerAdBtnText">▶ WATCH</span>
         </div>
       </a>
     </div>
   </div>
 
-  <!-- ===== WATCH & EARN MODAL (₹5 / +5 PTS PER AD WATCHED) ===== -->
-  <div class="modal-overlay hidden" id="watchModal">
+  <!-- ===== COMPULSORY STAY-ON-AD REWARDED MODAL ===== -->
+  <div class="modal-overlay hidden" id="adModal">
     <div class="modal-box">
-      <h3>📺 Watch & Earn (+5 pts / ₹5)</h3>
-      <p>Open the sponsored ad below and wait for the 10-second timer to finish to claim <strong>+5 points</strong>.</p>
+      <h3 id="adModalTitle">🎡 Spin Complete!</h3>
+      <p id="adModalDesc">Click the button below to watch the sponsored ad and unlock your reward.</p>
 
-      <a id="watchAdLink"
-         href="https://asiafilm.org/4/94daead064cfcc0980e46bb04a2eed5c"
-         target="_blank"
-         rel="noopener noreferrer sponsored"
-         class="watch-ad-link">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-          <span style="background:#ff4d8d;color:#fff;font-size:0.58rem;font-weight:800;padding:3px 8px;border-radius:50px;text-transform:uppercase;">Sponsored Ad</span>
-          <span style="color:var(--gold);font-size:0.68rem;font-weight:800;">Tap to Open Ad ↗</span>
-        </div>
-        <div style="display:flex;align-items:center;gap:10px;">
-          <div style="width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#ffd700,#ff4d8d);display:flex;align-items:center;justify-content:center;font-size:1.3rem;">▶️</div>
-          <div>
-            <div style="font-size:0.9rem;font-weight:800;color:#fff;">Open Sponsored Ad</div>
-            <div style="font-size:0.72rem;color:var(--text-light);margin-top:2px;">Starts 10s watch timer</div>
-          </div>
-        </div>
-      </a>
-
-      <div class="watch-progress-wrap">
-        <div class="watch-progress-bar" id="watchProgressBar"></div>
+      <!-- Progress Bar & Timer -->
+      <div class="ad-progress-container">
+        <div class="ad-progress-bar" id="adProgressBar"></div>
       </div>
-      <div class="watch-status-text" id="watchStatusText">Click the ad above to start watching</div>
+      <div class="ad-timer-text" id="adTimerText">🔒 Click "Watch Sponsored Ad" (Watch 10sec)</div>
 
-      <button type="button" class="modal-btn modal-btn-gold" id="claimWatchRewardBtn" disabled>
-        ✅ Claim +5 Points
+      <!-- Locked Claim Placeholder -->
+      <div class="claim-locked-box" id="claimLockedBox">
+        🔒 Reward Locked — Watch 10sec to Unlock
+      </div>
+
+      <!-- Claim Button (Only shown after verified watch) -->
+      <button type="button" class="modal-btn modal-btn-gold" id="claimRewardBtn" style="display: none;">
+        ✅ Claim Reward
       </button>
-      <button type="button" class="modal-btn modal-btn-close" id="closeWatchModalBtn">Cancel</button>
+
+      <!-- Adsterra Ad Unit / Watch Button at Bottom of Modal -->
+      <div class="modal-ad-bottom-slot">
+        <a id="modalAdCard"
+           href="https://asiafilm.org/4/94daead064cfcc0980e46bb04a2eed5c"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="modal-ad-card">
+          <div class="modal-ad-badge-row">
+            <span class="modal-ad-badge">Sponsored Ad</span>
+            <span class="modal-ad-required-pill">Watch 10sec</span>
+          </div>
+          <div class="modal-ad-body">
+            <div class="modal-ad-icon" id="modalAdIcon">▶️</div>
+            <div>
+              <div class="modal-ad-title" id="modalAdTitle">▶ Watch Sponsored Ad</div>
+              <div class="modal-ad-sub" id="modalAdSub">Tap to open sponsored ad • Watch 10sec</div>
+            </div>
+          </div>
+        </a>
+      </div>
     </div>
   </div>
 
   <!-- ===== REFER MODAL ===== -->
   <div class="modal-overlay hidden" id="referModal">
     <div class="modal-box">
-      <h3>🤝 Refer & Earn</h3>
-      <p>Share your referral code with friends. You both get <strong>+25 points</strong>!</p>
+      <h3>🎁 Refer & Earn</h3>
+      <p>Share your referral code with friends. You both get <strong>+100 points</strong>!</p>
 
       <div class="referral-code-display" id="referralCodeDisplay">—</div>
       <button type="button" class="modal-btn modal-btn-gold" id="copyReferralBtn">Copy My Code</button>
@@ -560,7 +1109,7 @@
       <div id="applyReferralSection">
         <p style="margin-bottom:8px;">Have a friend's referral code? Apply it below:</p>
         <input type="text" class="modal-input" id="applyReferralInput" placeholder="ENTER REFERRAL CODE" style="text-transform: uppercase;">
-        <button type="button" class="modal-btn modal-btn-gold" id="applyReferralBtn">Apply Referral Code (+25 pts)</button>
+        <button type="button" class="modal-btn modal-btn-gold" id="applyReferralBtn">Apply Referral Code (+100 pts)</button>
       </div>
       <p id="referralStatusText" style="display:none; color:var(--gold); font-weight:600; margin-top:8px;"></p>
 
@@ -568,7 +1117,7 @@
     </div>
   </div>
 
-  <!-- ===== WITHDRAW MODAL ===== -->
+  <!-- ===== UPDATED WITHDRAW MODAL ===== -->
   <div class="modal-overlay hidden" id="withdrawModal">
     <div class="modal-box">
       <h3>💸 Withdraw / Redeem</h3>
@@ -593,37 +1142,7 @@
       </div>
 
       <button type="button" class="modal-btn modal-btn-gold" id="submitWithdrawBtn">Request Withdrawal</button>
-      <button type="button" class="modal-btn modal-btn-close" id="myWithdrawalsBtn" style="background:rgba(255,215,0,0.18);color:var(--gold);border:1px solid var(--gold);">📜 My Withdrawals & Redeem Codes</button>
       <button type="button" class="modal-btn modal-btn-close" id="closeWithdrawModalBtn">Cancel</button>
-    </div>
-  </div>
-
-  <!-- ===== MY WITHDRAWALS HISTORY MODAL ===== -->
-  <div class="modal-overlay hidden" id="myWithdrawalsModal">
-    <div class="modal-box">
-      <h3>📜 My Withdrawals & Codes</h3>
-      <div class="history-list" id="myWithdrawalsList">
-        <div style="color:var(--text-dim); text-align:center; font-size:0.82rem;">Loading...</div>
-      </div>
-      <button type="button" class="modal-btn modal-btn-close" id="closeMyWithdrawalsBtn">Close</button>
-    </div>
-  </div>
-
-  <!-- ===== DEVELOPER DIAGNOSTIC PANEL ===== -->
-  <div class="dev-panel hidden" id="devPanel">
-    <div class="dev-header">
-      <span>🛠 Developer Diagnostics</span>
-      <button type="button" id="closeDevPanelBtn" style="background:none;border:none;color:#ff8fb8;font-weight:800;cursor:pointer;">✕</button>
-    </div>
-    <div class="dev-row" id="devDeviceType">Device: —</div>
-    <div class="dev-row" id="devOS">OS: —</div>
-    <div class="dev-row" id="devBrowser">Browser: —</div>
-    <div class="dev-row" id="devSmartlinkStatus">Smartlink Config: —</div>
-    <div class="dev-row" id="devJsErrors">JS Errors: 0</div>
-    <div class="dev-row" id="devLastInteraction">Last Button Interaction: None</div>
-    <div class="dev-row" id="devSmartlinkAttempt">Smartlink Open Attempts: 0 (Last: None)</div>
-    <div class="dev-disclaimer">
-      Notice: Locally recorded events are NOT verified Adsterra impressions, clicks, CPM, or revenue.
     </div>
   </div>
 
@@ -632,17 +1151,23 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
     import {
       getFirestore, doc, getDoc, setDoc, updateDoc, increment,
-      collection, query, where, getDocs, addDoc, serverTimestamp, runTransaction
+      collection, addDoc, serverTimestamp, runTransaction
     } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js";
     import {
-      getAuth, onAuthStateChanged, signOut,
-      signInWithEmailAndPassword, createUserWithEmailAndPassword,
-      sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup,
-      signInWithRedirect, getRedirectResult
+      getAuth,
+      onAuthStateChanged,
+      signOut,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      sendPasswordResetEmail,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithRedirect,
+      getRedirectResult
     } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js";
 
     // ================================================================
-    // 1. CONFIG
+    // 1. FIREBASE CONFIGURATION & ADSTERRA ROTATION SYSTEM
     // ================================================================
     const firebaseConfig = {
       apiKey: "AIzaSyC6yJfOdnrahLQUsddH0mLCGUVE6e6fiHs",
@@ -654,26 +1179,108 @@
       measurementId: "G-76XR9BJ6XE"
     };
 
-    const SMARTLINK_CONFIG = {
-      url: "https://asiafilm.org/4/94daead064cfcc0980e46bb04a2eed5c",
-      enabled: true
-    };
+    const ADSTERRA_LINKS = [
+      "https://asiafilm.org/4/94daead064cfcc0980e46bb04a2eed5c"
+    ];
 
-    // Updated values: Referral = 25 pts, Watch & Earn = 5 pts (₹5) per ad watched
-    const REFERRAL_BONUS_POINTS = 25;
-    const WATCH_EARN_POINTS = 5;
-    const WATCH_AD_DURATION_SEC = 10;
-    const WATCH_AD_COOLDOWN_MS = 15000;
-    const SPIN_COOLDOWN_MS = 10000; // Prevents infinite free spin farming
+    const AD_CREATIVES = [
+      {
+        bannerIcon: "▶️",
+        bannerHeadline: "Watch Free Movies & Exclusive Shows",
+        bannerSub: "👆 Tap here to open & watch sponsored video ad",
+        modalIcon: "🎬",
+        modalTitle: "Watch Free Movies & Series",
+        modalSub: "Tap to open HD entertainment offer"
+      },
+      {
+        bannerIcon: "🎮",
+        bannerHeadline: "Play Top Mobile Games & Win Rewards",
+        bannerSub: "👆 Tap to watch sponsored gaming offer",
+        modalIcon: "🎮",
+        modalTitle: "Play & Win Instant Rewards",
+        modalSub: "Tap to open sponsored gaming offer"
+      },
+      {
+        bannerIcon: "🛍️",
+        bannerHeadline: "Mega Shopping Deals — Up to 80% Off",
+        bannerSub: "👆 Tap to watch today's sponsored deals",
+        modalIcon: "🛍️",
+        modalTitle: "Exclusive Shopping Deals",
+        modalSub: "Tap to open today's sponsored deals"
+      },
+      {
+        bannerIcon: "📱",
+        bannerHeadline: "Smartphone & Gadget Flash Offers",
+        bannerSub: "👆 Tap to watch sponsored tech offer",
+        modalIcon: "📱",
+        modalTitle: "Tech & Gadget Flash Sale",
+        modalSub: "Tap to view sponsored gadget offers"
+      },
+      {
+        bannerIcon: "🎁",
+        bannerHeadline: "Daily Bonus & Special Partner Offer",
+        bannerSub: "👆 Tap to watch sponsored partner bonus",
+        modalIcon: "🎁",
+        modalTitle: "Special Partner Bonus Offer",
+        modalSub: "Tap to explore today's sponsored offer"
+      }
+    ];
 
+    const AD_LOAD_DELAY_MS = 5000;
+    const REQUIRED_COUNTDOWN_MS = 25000;
+    const TOTAL_REQUIRED_AWAY_MS = AD_LOAD_DELAY_MS + REQUIRED_COUNTDOWN_MS;
+    const UI_WATCH_LABEL = "Watch 10sec";
+
+    const REFERRAL_BONUS_POINTS = 100;
+    const WATCH_AD_REWARD_POINTS = 5;
+
+    // Withdrawal configuration
     const WITHDRAW_METHODS = {
-      phonepe: { label: "PhonePe", type: "upi", tiers: [{ pts: 1050, inr: 10 }, { pts: 2050, inr: 20 }] },
-      bhim: { label: "BHIM UPI", type: "upi", tiers: [{ pts: 1050, inr: 10 }, { pts: 2050, inr: 20 }] },
-      redeem: { label: "Google Pay Redeem Code", type: "redeem", tiers: [{ pts: 950, inr: 10 }, { pts: 1950, inr: 20 }] }
+      phonepe: {
+        label: "PhonePe",
+        type: "upi",
+        tiers: [
+          { pts: 1050, inr: 10 },
+          { pts: 2050, inr: 20 }
+        ]
+      },
+      bhim: {
+        label: "BHIM UPI",
+        type: "upi",
+        tiers: [
+          { pts: 1050, inr: 10 },
+          { pts: 2050, inr: 20 }
+        ]
+      },
+      redeem: {
+        label: "Google Pay Redeem Code",
+        type: "redeem",
+        tiers: [
+          { pts: 950, inr: 10 },
+          { pts: 1950, inr: 20 }
+        ]
+      }
     };
 
     let selectedWithdrawMethod = "phonepe";
     let selectedWithdrawTier = 1050;
+
+    let creativeIndex = 0;
+    let linkIndex = 0;
+
+    function getNextAdUrl(sourceTag = "ad") {
+      const baseUrl = ADSTERRA_LINKS[linkIndex % ADSTERRA_LINKS.length];
+      linkIndex++;
+      const uniqueId = `${sourceTag}_${Date.now()}_${Math.floor(Math.random() * 999999)}`;
+      const separator = baseUrl.includes("?") ? "&" : "?";
+      return `${baseUrl}${separator}subid=${uniqueId}&cb=${Date.now()}`;
+    }
+
+    function getNextCreative() {
+      const creative = AD_CREATIVES[creativeIndex % AD_CREATIVES.length];
+      creativeIndex++;
+      return creative;
+    }
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
@@ -682,54 +1289,14 @@
     googleProvider.setCustomParameters({ prompt: 'select_account' });
 
     // ================================================================
-    // 2. DIAGNOSTICS
-    // ================================================================
-    let jsErrorCount = 0, lastJsErrorMsg = "None";
-    let smartlinkAttemptCount = 0, lastSmartlinkAttempt = "None";
-    let lastButtonInteraction = "None";
-
-    window.addEventListener('error', (e) => {
-      jsErrorCount++; lastJsErrorMsg = e.message || 'Unknown error'; renderDiagnostics();
-    });
-    window.addEventListener('unhandledrejection', (e) => {
-      jsErrorCount++; lastJsErrorMsg = (e.reason?.message) ? e.reason.message : String(e.reason || 'Promise rejection');
-      renderDiagnostics();
-    });
-
-    function detectClientInfo() {
-      const ua = navigator.userAgent || "";
-      const isAndroid = /Android/i.test(ua), isWindows = /Windows/i.test(ua), isIOS = /iPhone|iPad|iPod/i.test(ua);
-      const isMobile = isAndroid || isIOS || /Mobi/i.test(ua);
-      let os = isAndroid ? "Android" : isWindows ? "Windows" : isIOS ? "iOS" : /Mac/i.test(ua) ? "macOS" : /Linux/i.test(ua) ? "Linux" : "Unknown";
-      let browser = /Edg\//i.test(ua) ? "Edge" : /OPR\//i.test(ua) ? "Opera" : (/Chrome\//i.test(ua) ? "Chrome" : /Firefox\//i.test(ua) ? "Firefox" : /Safari\//i.test(ua) ? "Safari" : "Unknown");
-      if (/wv\)/i.test(ua) || /FBAN|FBAV|Instagram/i.test(ua)) browser += " (In-App WebView)";
-      return { deviceType: isMobile ? "Mobile" : "Desktop", os, browser, ua };
-    }
-
-    const clientInfo = detectClientInfo();
-
-    function renderDiagnostics() {
-      const set = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
-      set('devDeviceType', `Device: ${clientInfo.deviceType}`);
-      set('devOS', `OS: ${clientInfo.os}`);
-      set('devBrowser', `Browser: ${clientInfo.browser}`);
-      set('devSmartlinkStatus', `Smartlink Config: ${(SMARTLINK_CONFIG.enabled && SMARTLINK_CONFIG.url.startsWith("https://")) ? "Valid (Clean URL)" : "Invalid"}`);
-      set('devJsErrors', `JS Errors: ${jsErrorCount} (Last: ${lastJsErrorMsg})`);
-      set('devLastInteraction', `Last Button Interaction: ${lastButtonInteraction}`);
-      set('devSmartlinkAttempt', `Smartlink Open Attempts: ${smartlinkAttemptCount} (Last: ${lastSmartlinkAttempt})`);
-    }
-
-    const devPanel = document.getElementById('devPanel');
-    document.getElementById('devToggleLink')?.addEventListener('click', () => { devPanel.classList.toggle('hidden'); renderDiagnostics(); });
-    document.getElementById('closeDevPanelBtn')?.addEventListener('click', () => devPanel.classList.add('hidden'));
-    if (new URLSearchParams(window.location.search).get('dev') === '1') devPanel.classList.remove('hidden');
-
-    // ================================================================
-    // 3. DOM ELEMENTS
+    // 2. DOM ELEMENTS
     // ================================================================
     const appLoader = document.getElementById('appLoader');
+    const loaderText = document.getElementById('loaderText');
     const loginContainer = document.getElementById('loginContainer');
     const appContainer = document.getElementById('appContainer');
+
+    // Auth UI
     const authTitle = document.getElementById('authTitle');
     const nameGroup = document.getElementById('nameGroup');
     const nameInput = document.getElementById('nameInput');
@@ -741,6 +1308,8 @@
     const emailAuthBtn = document.getElementById('emailAuthBtn');
     const googleAuthBtn = document.getElementById('googleAuthBtn');
     const toggleAuthMode = document.getElementById('toggleAuthMode');
+
+    // App UI
     const userAvatar = document.getElementById('userAvatar');
     const userNameDisplay = document.getElementById('userNameDisplay');
     const userEmailDisplay = document.getElementById('userEmailDisplay');
@@ -748,15 +1317,25 @@
     const wheelCanvas = document.getElementById('wheelCanvas');
     const spinBtn = document.getElementById('spinBtn');
     const toastContainer = document.getElementById('toastContainer');
-    const bottomBannerAd = document.getElementById('bottomBannerAd');
 
-    // Watch & Earn Modal Elements
-    const watchModal = document.getElementById('watchModal');
-    const watchAdLink = document.getElementById('watchAdLink');
-    const watchProgressBar = document.getElementById('watchProgressBar');
-    const watchStatusText = document.getElementById('watchStatusText');
-    const claimWatchRewardBtn = document.getElementById('claimWatchRewardBtn');
-    const closeWatchModalBtn = document.getElementById('closeWatchModalBtn');
+    // Bottom Banner Ad
+    const bottomBannerAd = document.getElementById('bottomBannerAd');
+    const bannerAdIcon = document.getElementById('bannerAdIcon');
+    const bannerAdHeadline = document.getElementById('bannerAdHeadline');
+    const bannerAdSub = document.getElementById('bannerAdSub');
+
+    // Ad Modal
+    const adModal = document.getElementById('adModal');
+    const adModalTitle = document.getElementById('adModalTitle');
+    const adModalDesc = document.getElementById('adModalDesc');
+    const adProgressBar = document.getElementById('adProgressBar');
+    const adTimerText = document.getElementById('adTimerText');
+    const claimLockedBox = document.getElementById('claimLockedBox');
+    const claimRewardBtn = document.getElementById('claimRewardBtn');
+    const modalAdCard = document.getElementById('modalAdCard');
+    const modalAdIcon = document.getElementById('modalAdIcon');
+    const modalAdTitle = document.getElementById('modalAdTitle');
+    const modalAdSub = document.getElementById('modalAdSub');
 
     // Referral Modal
     const referModal = document.getElementById('referModal');
@@ -777,80 +1356,110 @@
     const upiInput = document.getElementById('upiInput');
     const redeemContactInput = document.getElementById('redeemContactInput');
     const submitWithdrawBtn = document.getElementById('submitWithdrawBtn');
-    const myWithdrawalsBtn = document.getElementById('myWithdrawalsBtn');
     const closeWithdrawModalBtn = document.getElementById('closeWithdrawModalBtn');
-    const myWithdrawalsModal = document.getElementById('myWithdrawalsModal');
-    const myWithdrawalsList = document.getElementById('myWithdrawalsList');
-    const closeMyWithdrawalsBtn = document.getElementById('closeMyWithdrawalsBtn');
 
-    const btnWatchEarn = document.getElementById('btnWatchEarn');
+    // Action buttons
+    const btnWatchAd = document.getElementById('btnWatchAd');
     const btnRefer = document.getElementById('btnRefer');
     const btnWithdraw = document.getElementById('btnWithdraw');
     const logoutBtn = document.getElementById('logoutBtn');
 
-    if (bottomBannerAd) {
-      bottomBannerAd.href = SMARTLINK_CONFIG.url;
-      bottomBannerAd.addEventListener('click', () => {
-        smartlinkAttemptCount++; lastSmartlinkAttempt = new Date().toLocaleTimeString(); renderDiagnostics();
-      });
-    }
-
     // ================================================================
-    // 4. STATE & WHEEL
+    // 3. GLOBAL STATE
     // ================================================================
     let currentUser = null;
     let userDocRef = null;
     let userData = {
-      name: "Spinzo Player", email: "", points: 0, totalEarn: 0, totalEarning: 0,
-      upiID: "", referredBy: "", myReferralC: false, myReferralCode: "", spinCount: 0, withdrawalRequest: []
+      name: "Spinzo Player",
+      email: "",
+      points: 0,
+      totalEarn: 0,
+      totalEarning: 0,
+      upiID: "",
+      referredBy: "",
+      myReferralC: false,
+      myReferralCode: "",
+      spinCount: 0,
+      withdrawalRequest: []
     };
-    let isSpinning = false, spinAnimId = null, wheelRotation = 0, isSignUpMode = false, pendingSignupReferralCode = "";
-    let lastSpinTime = 0;
-    let lastWatchRewardTime = 0;
+    let isSpinning = false;
+    let spinAnimId = null;
+    let wheelRotation = 0;
+    let isSignUpMode = false;
+    let pendingSignupReferralCode = "";
 
-    // Watch modal state (Android-safe setInterval)
-    let watchTimerInterval = null;
-    let watchStartTime = null;
+    const adState = {
+      active: false,
+      adClicked: false,
+      currentlyWatching: false,
+      watchStartTime: null,
+      lastAwayMs: 0,
+      accumulatedAwayMs: 0,
+      requiredAwayMs: TOTAL_REQUIRED_AWAY_MS,
+      onClaim: null,
+      sourceTag: "ad"
+    };
 
+    // ================================================================
+    // 4. WHEEL CONFIGURATION & SECRET CHANCE SYSTEM
+    // ================================================================
     const WHEEL_PRIZES = [
-      { label: "₹1", points: 1, color: "#14b8a6", textColor: "#ffffff" },
-      { label: "₹2", points: 2, color: "#f59e0b", textColor: "#1a042e" },
-      { label: "₹3", points: 3, color: "#f97316", textColor: "#1a042e" },
-      { label: "₹100", points: 100, color: "#10b981", textColor: "#ffffff" },
-      { label: "₹50", points: 50, color: "#3b82f6", textColor: "#ffffff" },
-      { label: "₹20", points: 20, color: "#ef4444", textColor: "#ffffff" },
-      { label: "₹1", points: 1, color: "#ec4899", textColor: "#ffffff" },
-      { label: "₹2", points: 2, color: "#8b5cf6", textColor: "#ffffff" },
-      { label: "₹3", points: 3, color: "#06b6d4", textColor: "#ffffff" }
+      { label: "₹1",   points: 1,   color: "#14b8a6", textColor: "#ffffff", segType: 1   },
+      { label: "₹2",   points: 2,   color: "#f59e0b", textColor: "#1a042e", segType: 2   },
+      { label: "₹3",   points: 3,   color: "#f97316", textColor: "#1a042e", segType: 3   },
+      { label: "₹100", points: 100, color: "#10b981", textColor: "#ffffff", segType: 100 },
+      { label: "₹50",  points: 50,  color: "#3b82f6", textColor: "#ffffff", segType: 50  },
+      { label: "₹20",  points: 20,  color: "#ef4444", textColor: "#ffffff", segType: 20  },
+      { label: "₹1",   points: 1,   color: "#ec4899", textColor: "#ffffff", segType: 1   },
+      { label: "₹2",   points: 2,   color: "#8b5cf6", textColor: "#ffffff", segType: 2   },
+      { label: "₹3",   points: 3,   color: "#06b6d4", textColor: "#ffffff", segType: 3   }
     ];
 
     const NUM_SEGMENTS = WHEEL_PRIZES.length;
     const SEGMENT_ANGLE = (2 * Math.PI) / NUM_SEGMENTS;
-    const CANVAS_SIZE = 640, CX = 320, CY = 320, RADIUS = 292, INNER_RADIUS = 88;
+
+    const CANVAS_SIZE = 640;
+    const CX = CANVAS_SIZE / 2;
+    const CY = CANVAS_SIZE / 2;
+    const RADIUS = 292;
+    const INNER_RADIUS = 88;
 
     function decideSpinPrizeForUser() {
       const prevSpins = Number(userData.spinCount || 0);
       const spinNumber = prevSpins + 1;
+
       let targetValue = 1;
 
-      if (spinNumber === 2 || spinNumber === 3) targetValue = 100;
-      else if (spinNumber === 4) targetValue = 50;
-      else if (spinNumber === 10) targetValue = 20;
-      else {
+      if (spinNumber === 2 || spinNumber === 3) {
+        targetValue = 100;
+      } else if (spinNumber === 4) {
+        targetValue = 50;
+      } else if (spinNumber === 10) {
+        targetValue = 20;
+      } else {
         const commonPool = [1, 2, 3, 2, 1, 3, 2];
         targetValue = commonPool[Math.floor(Math.random() * commonPool.length)];
       }
 
-      const matching = [];
+      const matchingIndexes = [];
       for (let i = 0; i < NUM_SEGMENTS; i++) {
-        if (WHEEL_PRIZES[i].points === targetValue) matching.push(i);
+        if (WHEEL_PRIZES[i].points === targetValue) {
+          matchingIndexes.push(i);
+        }
       }
-      const chosenIndex = matching[Math.floor(Math.random() * matching.length)];
-      return { index: chosenIndex, prize: WHEEL_PRIZES[chosenIndex], spinNumber };
+      const chosenIndex = matchingIndexes[Math.floor(Math.random() * matchingIndexes.length)];
+
+      return {
+        index: chosenIndex,
+        prize: WHEEL_PRIZES[chosenIndex],
+        spinNumber
+      };
     }
 
-    function showToast(msg, duration = 3200) {
-      if (!toastContainer) return;
+    // ================================================================
+    // 5. UTILITIES
+    // ================================================================
+    function showToast(msg, duration = 3500) {
       const el = document.createElement('div');
       el.className = 'toast';
       el.textContent = msg;
@@ -859,30 +1468,236 @@
     }
 
     function updatePointsUI(points) {
-      if (pointsDisplay) pointsDisplay.textContent = Number(points || 0).toLocaleString();
+      pointsDisplay.textContent = Number(points || 0).toLocaleString();
     }
 
     function getFriendlyAuthError(error) {
       const code = error?.code || "";
       switch (code) {
-        case "auth/unauthorized-domain": return "Domain not authorized! Add your domain in Firebase Console → Auth → Settings → Authorized domains.";
-        case "auth/operation-not-allowed": return "Provider disabled! Enable Email/Password & Google in Firebase Console.";
-        case "auth/email-already-in-use": return "This email is already registered. Please Login instead.";
-        case "auth/invalid-email": return "Please enter a valid email address.";
-        case "auth/weak-password": return "Password must be at least 6 characters.";
-        case "auth/user-not-found": case "auth/wrong-password": case "auth/invalid-credential": return "Invalid email or password.";
-        case "auth/too-many-requests": return "Too many attempts. Please try again later.";
-        case "auth/popup-closed-by-user": return "Google sign-in popup was closed before finishing.";
-        case "auth/popup-blocked": return "Popup blocked by browser. Retrying via redirect...";
-        default: return error?.message || "Authentication failed. Check console (F12).";
+        case "auth/unauthorized-domain":
+          return "Domain not authorized! Add 127.0.0.1 in Firebase Console → Auth → Settings → Authorized domains.";
+        case "auth/operation-not-allowed":
+          return "Provider disabled! Enable Email/Password & Google in Firebase Console → Authentication → Sign-in method.";
+        case "auth/invalid-api-key":
+        case "auth/api-key-not-valid.-please-pass-a-valid-api-key.":
+          return "Invalid Firebase API Key. Check firebaseConfig.";
+        case "auth/email-already-in-use":
+          return "This email is already registered. Please Login instead.";
+        case "auth/invalid-email":
+          return "Please enter a valid email address.";
+        case "auth/weak-password":
+          return "Password must be at least 6 characters.";
+        case "auth/user-not-found":
+        case "auth/wrong-password":
+        case "auth/invalid-credential":
+          return "Invalid email or password.";
+        case "auth/too-many-requests":
+          return "Too many attempts. Please try again later.";
+        case "auth/popup-closed-by-user":
+          return "Google sign-in popup was closed before finishing.";
+        case "auth/popup-blocked":
+          return "Popup blocked by browser. Retrying via redirect...";
+        case "auth/network-request-failed":
+          return "Network error. Check your internet connection.";
+        default:
+          return error?.message || "Authentication failed. Check console (F12).";
       }
     }
 
     // ================================================================
-    // 5. AUTH HANDLERS
+    // 6. BANNER AD ROTATION & CLICK FEEDBACK
+    // ================================================================
+    function refreshBottomBannerAd() {
+      const c = getNextCreative();
+      bannerAdIcon.textContent = c.bannerIcon;
+      bannerAdHeadline.textContent = c.bannerHeadline;
+      bannerAdSub.textContent = c.bannerSub;
+      bottomBannerAd.href = getNextAdUrl("banner");
+    }
+
+    bottomBannerAd.addEventListener("click", () => {
+      showToast("📺 Opening sponsored ad... Watch it to support Spinzo!", 3000);
+      setTimeout(refreshBottomBannerAd, 800);
+    });
+
+    // ================================================================
+    // 7. STRICT HIDDEN-TAB WATCH CLOCK
+    // ================================================================
+    function beginHiddenWatchClock() {
+      if (!adState.active || !adState.adClicked) return;
+      if (adState.accumulatedAwayMs >= adState.requiredAwayMs) return;
+      if (adState.watchStartTime !== null) return;
+
+      adState.currentlyWatching = true;
+      adState.watchStartTime = Date.now();
+      updateAdModalProgressUI();
+    }
+
+    function endHiddenWatchClock() {
+      if (!adState.active || !adState.adClicked) return;
+      if (adState.watchStartTime === null) return;
+
+      const elapsed = Math.max(0, Date.now() - adState.watchStartTime);
+      adState.watchStartTime = null;
+      adState.currentlyWatching = false;
+      adState.lastAwayMs = elapsed;
+
+      adState.accumulatedAwayMs += elapsed;
+
+      const c = getNextCreative();
+      modalAdCard.href = getNextAdUrl("continue");
+      modalAdIcon.textContent = c.modalIcon;
+      if (adState.accumulatedAwayMs < adState.requiredAwayMs) {
+        modalAdTitle.textContent = `📺 Continue Watching Ad`;
+        modalAdSub.textContent = `Tap to reopen sponsored ad (${UI_WATCH_LABEL})`;
+      }
+
+      updateAdModalProgressUI();
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (!adState.active || !adState.adClicked) return;
+      if (document.hidden) {
+        beginHiddenWatchClock();
+      } else {
+        endHiddenWatchClock();
+      }
+    });
+
+    window.addEventListener("blur", () => {
+      if (adState.active && adState.adClicked && !document.hidden) {
+        beginHiddenWatchClock();
+      }
+    });
+
+    window.addEventListener("focus", () => {
+      if (adState.active && adState.adClicked && !document.hidden) {
+        endHiddenWatchClock();
+      }
+    });
+
+    function updateAdModalProgressUI() {
+      const awayMs = adState.accumulatedAwayMs;
+      const countdownDoneMs = Math.max(0, awayMs - AD_LOAD_DELAY_MS);
+      const countdownPercent = Math.min((countdownDoneMs / REQUIRED_COUNTDOWN_MS) * 100, 100);
+      const remainingCountdownSec = Math.max(0, Math.ceil((REQUIRED_COUNTDOWN_MS - countdownDoneMs) / 1000));
+
+      adProgressBar.style.width = `${countdownPercent.toFixed(1)}%`;
+
+      if (awayMs >= adState.requiredAwayMs) {
+        adTimerText.classList.remove("ad-timer-warning");
+        adTimerText.textContent = `✅ Verified! You watched the ad (${UI_WATCH_LABEL}). Reward unlocked!`;
+        claimLockedBox.style.display = "none";
+        claimRewardBtn.style.display = "block";
+        claimRewardBtn.disabled = false;
+        modalAdTitle.textContent = "✅ Ad Watched Successfully";
+        modalAdSub.textContent = "Reward unlocked — tap Claim Reward above";
+        return;
+      }
+
+      claimLockedBox.style.display = "block";
+      claimRewardBtn.style.display = "none";
+      claimRewardBtn.disabled = true;
+
+      if (adState.currentlyWatching) {
+        adTimerText.classList.remove("ad-timer-warning");
+        adTimerText.textContent = `👀 Watching Ad (${UI_WATCH_LABEL}) — please stay on the ad tab!`;
+        modalAdTitle.textContent = "⏳ Watching Sponsored Ad...";
+        modalAdSub.textContent = `Stay on the ad tab (${UI_WATCH_LABEL})`;
+      } else if (adState.adClicked && adState.lastAwayMs > 0 && adState.lastAwayMs < AD_LOAD_DELAY_MS) {
+        adTimerText.classList.add("ad-timer-warning");
+        adTimerText.textContent = `⚠️ You returned too early! Ad needs 5s to load before countdown starts. Please ${UI_WATCH_LABEL}!`;
+        claimLockedBox.textContent = `🔒 Locked — Please ${UI_WATCH_LABEL}`;
+        modalAdTitle.textContent = `📺 Continue Watching Ad`;
+        modalAdSub.textContent = `Tap to reopen ad and ${UI_WATCH_LABEL}`;
+      } else if (countdownDoneMs > 0) {
+        adTimerText.classList.add("ad-timer-warning");
+        adTimerText.textContent = `⚠️ You returned early! Please stay on ad (${UI_WATCH_LABEL}). ${remainingCountdownSec}s remaining.`;
+        claimLockedBox.textContent = `🔒 Locked — ${remainingCountdownSec}s more remaining`;
+        modalAdTitle.textContent = `📺 Continue Watching Ad`;
+        modalAdSub.textContent = `Tap to reopen ad (${UI_WATCH_LABEL})`;
+      } else {
+        adTimerText.classList.remove("ad-timer-warning");
+        adTimerText.textContent = `🔒 Click "Watch Sponsored Ad" (${UI_WATCH_LABEL})`;
+        claimLockedBox.textContent = `🔒 Reward Locked — ${UI_WATCH_LABEL} to Unlock`;
+      }
+    }
+
+    // ================================================================
+    // 8. COMPULSORY REWARDED AD MODAL
+    // ================================================================
+    function openCompulsoryAdModal({ title, description, onClaim, sourceTag }) {
+      if (adState.active) return;
+      adState.active = true;
+      adState.adClicked = false;
+      adState.currentlyWatching = false;
+      adState.watchStartTime = null;
+      adState.lastAwayMs = 0;
+      adState.accumulatedAwayMs = 0;
+      adState.onClaim = onClaim;
+      adState.sourceTag = sourceTag || "ad";
+
+      spinBtn.disabled = true;
+
+      const creative = getNextCreative();
+      const freshUrl = getNextAdUrl(adState.sourceTag);
+
+      adModalTitle.textContent = title || "🎡 Spin Complete!";
+      adModalDesc.textContent = description || `Click "Watch Sponsored Ad" below (${UI_WATCH_LABEL}) to unlock your reward.`;
+
+      modalAdCard.href = freshUrl;
+      modalAdIcon.textContent = creative.modalIcon;
+      modalAdTitle.textContent = `▶ Watch Sponsored Ad`;
+      modalAdSub.textContent = `${creative.modalTitle} • ${UI_WATCH_LABEL}`;
+
+      adProgressBar.style.width = "0%";
+      adTimerText.classList.remove("ad-timer-warning");
+      adTimerText.textContent = `🔒 Click "Watch Sponsored Ad" (${UI_WATCH_LABEL})`;
+      claimLockedBox.textContent = `🔒 Reward Locked — ${UI_WATCH_LABEL} to Unlock`;
+      claimLockedBox.style.display = "block";
+      claimRewardBtn.style.display = "none";
+      claimRewardBtn.disabled = true;
+
+      adModal.classList.remove("hidden");
+    }
+
+    modalAdCard.addEventListener("click", () => {
+      if (!adState.active) return;
+      adState.adClicked = true;
+      adModalDesc.textContent = `Ad opened! Stay on the ad tab (${UI_WATCH_LABEL}) to unlock your reward.`;
+      modalAdTitle.textContent = "⏳ Opening Sponsored Ad...";
+      modalAdSub.textContent = `Stay on the ad tab (${UI_WATCH_LABEL})`;
+    });
+
+    claimRewardBtn.addEventListener("click", async () => {
+      if (!adState.active || claimRewardBtn.disabled) return;
+      if (adState.accumulatedAwayMs < adState.requiredAwayMs) return;
+
+      claimRewardBtn.disabled = true;
+      const callback = adState.onClaim;
+
+      adState.active = false;
+      adState.onClaim = null;
+      adState.currentlyWatching = false;
+      adState.watchStartTime = null;
+      adModal.classList.add("hidden");
+
+      if (currentUser) {
+        spinBtn.disabled = false;
+        spinBtn.innerHTML = `<span class="spin-arrow">▶</span>SPIN`;
+      }
+
+      refreshBottomBannerAd();
+
+      if (typeof callback === 'function') {
+        await callback();
+      }
+    });
+
+    // ================================================================
+    // 9. AUTHENTICATION UI & HANDLERS
     // ================================================================
     toggleAuthMode.addEventListener('click', () => {
-      lastButtonInteraction = "Toggle Auth Mode"; renderDiagnostics();
       isSignUpMode = !isSignUpMode;
       if (isSignUpMode) {
         authTitle.textContent = "Create Your Account";
@@ -904,12 +1719,21 @@
     });
 
     emailAuthBtn.addEventListener('click', async () => {
-      lastButtonInteraction = "Email Auth"; renderDiagnostics();
-      const email = emailInput.value.trim(), password = passwordInput.value, name = nameInput.value.trim(), refCode = signupReferralInput.value.trim().toUpperCase();
-      if (!email || !password) return showToast("⚠️ Please enter both email and password.");
-      if (isSignUpMode && !name) return showToast("⚠️ Please enter your full name.");
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+      const name = nameInput.value.trim();
+      const refCode = signupReferralInput.value.trim().toUpperCase();
 
-      emailAuthBtn.disabled = true; emailAuthBtn.textContent = "Please wait...";
+      if (!email || !password) {
+        return showToast("⚠️ Please enter both email and password.");
+      }
+      if (isSignUpMode && !name) {
+        return showToast("⚠️ Please enter your full name.");
+      }
+
+      emailAuthBtn.disabled = true;
+      emailAuthBtn.textContent = "Please wait...";
+
       try {
         if (isSignUpMode) {
           pendingSignupReferralCode = refCode;
@@ -919,64 +1743,122 @@
         }
       } catch (error) {
         pendingSignupReferralCode = "";
+        console.error("❌ Email Auth Error:", error);
         showToast(`⚠️ ${getFriendlyAuthError(error)}`, 4500);
       } finally {
-        emailAuthBtn.disabled = false; emailAuthBtn.textContent = isSignUpMode ? "Sign Up" : "Login";
+        emailAuthBtn.disabled = false;
+        emailAuthBtn.textContent = isSignUpMode ? "Sign Up" : "Login";
       }
     });
 
     forgotPasswordBtn.addEventListener('click', async () => {
       const email = emailInput.value.trim();
-      if (!email) return showToast("⚠️ Enter your email above first.");
-      try { await sendPasswordResetEmail(auth, email); showToast("📧 Password reset link sent!"); }
-      catch (error) { showToast(`⚠️ ${getFriendlyAuthError(error)}`); }
+      if (!email) {
+        return showToast("⚠️ Enter your email above first, then click Forgot Password.");
+      }
+      try {
+        await sendPasswordResetEmail(auth, email);
+        showToast("📧 Password reset link sent to your email!");
+      } catch (error) {
+        console.error("Reset Error:", error);
+        showToast(`⚠️ ${getFriendlyAuthError(error)}`);
+      }
     });
 
     googleAuthBtn.addEventListener('click', async () => {
-      lastButtonInteraction = "Google Auth"; renderDiagnostics();
       googleAuthBtn.disabled = true;
+      const originalHTML = googleAuthBtn.innerHTML;
+      googleAuthBtn.textContent = "Opening Google...";
+
       const refCode = signupReferralInput.value.trim().toUpperCase();
       if (refCode) pendingSignupReferralCode = refCode;
+
       try {
         await signInWithPopup(auth, googleProvider);
         showToast("✅ Logged in with Google!");
       } catch (error) {
+        console.error("❌ Google Auth Error:", error);
         const code = error?.code || "";
-        if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment" || code === "auth/cancelled-popup-request") {
-          try { await signInWithRedirect(auth, googleProvider); return; } catch (e) { showToast(`⚠️ ${getFriendlyAuthError(e)}`); }
+
+        if (
+          code === "auth/popup-blocked" ||
+          code === "auth/operation-not-supported-in-this-environment" ||
+          code === "auth/cancelled-popup-request"
+        ) {
+          showToast("🔄 Popup blocked. Redirecting to Google...");
+          try {
+            await signInWithRedirect(auth, googleProvider);
+            return;
+          } catch (redirErr) {
+            console.error("Redirect Error:", redirErr);
+            showToast(`⚠️ ${getFriendlyAuthError(redirErr)}`, 5000);
+          }
         } else if (code !== "auth/popup-closed-by-user") {
-          showToast(`⚠️ ${getFriendlyAuthError(error)}`, 4500);
+          showToast(`⚠️ ${getFriendlyAuthError(error)}`, 5000);
         }
-      } finally { googleAuthBtn.disabled = false; }
+      } finally {
+        googleAuthBtn.disabled = false;
+        googleAuthBtn.innerHTML = originalHTML;
+      }
     });
 
-    getRedirectResult(auth).then(r => { if (r?.user) showToast("✅ Logged in with Google!"); }).catch(() => {});
-    logoutBtn.addEventListener('click', async () => { await signOut(auth); showToast("👋 Logged out."); });
+    getRedirectResult(auth).then(async (result) => {
+      if (result && result.user) {
+        showToast("✅ Logged in with Google!");
+      }
+    }).catch((err) => {
+      if (err) console.warn("Redirect result warning:", err);
+    });
+
+    logoutBtn.addEventListener('click', async () => {
+      try {
+        await signOut(auth);
+        showToast("👋 Logged out.");
+      } catch (err) {
+        console.error("Logout Error:", err);
+      }
+    });
 
     // ================================================================
-    // 6. FIRESTORE USER & REFERRAL (25 PTS)
+    // 10. FIRESTORE USER & REFERRAL MANAGEMENT
     // ================================================================
-    function generateReferralCode(uid) { return "BKC" + uid.slice(0, 4).toUpperCase(); }
+    function generateReferralCode(uid) {
+      return "BKC" + uid.slice(0, 4).toUpperCase();
+    }
 
     async function ensureUserReferralCodeDoc(uid, code) {
       try {
         const refCodeDoc = doc(db, "referralCodes", code);
         const snap = await getDoc(refCodeDoc);
-        if (!snap.exists()) await setDoc(refCodeDoc, { uid });
-      } catch (e) { console.warn(e); }
+        if (!snap.exists()) {
+          await setDoc(refCodeDoc, { uid: uid });
+        }
+      } catch (e) {
+        console.warn("Referral code doc warning:", e);
+      }
     }
 
     async function ensureUserDocument(user, fallbackName = "") {
       if (!user) return;
       userDocRef = doc(db, "users", user.uid);
       const snap = await getDoc(userDocRef);
+
       const ownCode = generateReferralCode(user.uid);
 
       if (!snap.exists()) {
         const initialDoc = {
-          email: user.email || "", lastLoginDate: serverTimestamp(), myReferralC: false,
-          myReferralCode: ownCode, name: fallbackName || user.displayName || (user.email ? user.email.split("@")[0] : "Spinzo Player"),
-          points: 100, referredBy: "", totalEarn: 0, totalEarning: 0, upiID: "", spinCount: 0, withdrawalRequest: []
+          email: user.email || "",
+          lastLoginDate: serverTimestamp(),
+          myReferralC: false,
+          myReferralCode: ownCode,
+          name: fallbackName || user.displayName || (user.email ? user.email.split("@")[0] : "Spinzo Player"),
+          points: 100,
+          referredBy: "",
+          totalEarn: 0,
+          totalEarning: 0,
+          upiID: "",
+          spinCount: 0,
+          withdrawalRequest: []
         };
         await setDoc(userDocRef, initialDoc);
         userData = { ...initialDoc };
@@ -984,6 +1866,7 @@
       } else {
         const existing = snap.data();
         const updates = { lastLoginDate: serverTimestamp() };
+
         if (!existing.myReferralCode) {
           updates.myReferralCode = ownCode;
           await ensureUserReferralCodeDoc(user.uid, ownCode);
@@ -996,40 +1879,93 @@
 
     function hydrateDashboard(user, data) {
       const displayName = data.name || user.displayName || "Spinzo Player";
+      const displayEmail = data.email || user.email || "";
+      const points = data.points || 0;
+
       userNameDisplay.textContent = `Hi, ${displayName}!`;
-      userEmailDisplay.textContent = data.email || user.email || "";
-      updatePointsUI(data.points || 0);
-      if (user.photoURL) userAvatar.innerHTML = `<img src="${user.photoURL}" alt="Avatar">`;
-      else userAvatar.textContent = displayName.charAt(0).toUpperCase();
+      userEmailDisplay.textContent = displayEmail;
+      updatePointsUI(points);
+
+      if (user.photoURL) {
+        userAvatar.innerHTML = `<img src="${user.photoURL}" alt="Avatar">`;
+      } else {
+        userAvatar.textContent = displayName.charAt(0).toUpperCase();
+      }
     }
 
-    async function applyReferralCode(rawCode, fromModal = true) {
+    async function requestApplyReferralCode(rawCode, fromModal = true) {
       if (!currentUser) return false;
       const code = String(rawCode || "").trim().toUpperCase();
-      if (!code) { if (fromModal) showToast("⚠️ Please enter a referral code."); return false; }
+
+      if (!code) {
+        if (fromModal) showToast("⚠️ Please enter a referral code.");
+        return false;
+      }
+
       const ownCode = (userData.myReferralCode || generateReferralCode(currentUser.uid)).toUpperCase();
-      if (code === ownCode) { if (fromModal) showToast("⚠️ You cannot use your own referral code."); return false; }
-      if (userData.referredBy) { if (fromModal) showToast("⚠️ Already applied a referral code."); return false; }
+      if (code === ownCode) {
+        if (fromModal) showToast("⚠️ You cannot use your own referral code.");
+        return false;
+      }
+
+      if (userData.referredBy && userData.referredBy !== "") {
+        if (fromModal) showToast("⚠️ You have already applied a referral code.");
+        return false;
+      }
 
       try {
-        const refSnap = await getDoc(doc(db, "referralCodes", code));
-        if (!refSnap.exists()) { if (fromModal) showToast("❌ Invalid referral code."); return false; }
-        const referrerUid = refSnap.data().uid;
-        if (!referrerUid || referrerUid === currentUser.uid) { if (fromModal) showToast("⚠️ Invalid referral code."); return false; }
+        const refDocRef = doc(db, "referralCodes", code);
+        const refSnap = await getDoc(refDocRef);
 
-        const BONUS_POINTS = REFERRAL_BONUS_POINTS; // 25 pts
+        if (!refSnap.exists()) {
+          if (fromModal) showToast("❌ Invalid referral code. Please check and try again.");
+          return false;
+        }
+
+        const referrerUid = refSnap.data().uid;
+        if (!referrerUid || referrerUid === currentUser.uid) {
+          if (fromModal) showToast("⚠️ Invalid referral code.");
+          return false;
+        }
+
+        referModal.classList.add("hidden");
+
+        openCompulsoryAdModal({
+          title: "🎁 Referral Reward Ad",
+          description: `Watch the sponsored ad (${UI_WATCH_LABEL}) to apply code ${code} and get +${REFERRAL_BONUS_POINTS} pts!`,
+          sourceTag: "referral",
+          onClaim: async () => {
+            await completeReferralTransaction(code, referrerUid);
+          }
+        });
+
+        return true;
+      } catch (err) {
+        console.error("Referral Validation Error:", err);
+        if (fromModal) showToast("⚠️ Could not validate referral code. Check Firestore rules.");
+        return false;
+      }
+    }
+
+    async function completeReferralTransaction(code, referrerUid) {
+      try {
+        const BONUS_POINTS = REFERRAL_BONUS_POINTS;
         const selfRef = doc(db, "users", currentUser.uid);
         const referrerRef = doc(db, "users", referrerUid);
 
         await runTransaction(db, async (transaction) => {
           const selfSnap = await transaction.get(selfRef);
           const referrerSnap = await transaction.get(referrerRef);
-          if (!selfSnap.exists()) throw new Error("User missing");
+
+          if (!selfSnap.exists()) throw new Error("User document missing");
           const selfData = selfSnap.data();
-          if (selfData.referredBy) throw new Error("ALREADY_REFERRED");
+          if (selfData.referredBy && selfData.referredBy !== "") {
+            throw new Error("ALREADY_REFERRED");
+          }
 
           transaction.update(selfRef, {
-            referredBy: code, myReferralC: true,
+            referredBy: code,
+            myReferralC: true,
             points: Number(selfData.points || 0) + BONUS_POINTS,
             totalEarn: Number(selfData.totalEarn || 0) + BONUS_POINTS,
             totalEarning: Number(selfData.totalEarning || 0) + BONUS_POINTS
@@ -1046,66 +1982,88 @@
           }
         });
 
-        userData.referredBy = code; userData.myReferralC = true;
-        userData.points += BONUS_POINTS; userData.totalEarn += BONUS_POINTS; userData.totalEarning += BONUS_POINTS;
+        userData.referredBy = code;
+        userData.myReferralC = true;
+        userData.points = (userData.points || 0) + BONUS_POINTS;
+        userData.totalEarn = (userData.totalEarn || 0) + BONUS_POINTS;
+        userData.totalEarning = (userData.totalEarning || 0) + BONUS_POINTS;
         updatePointsUI(userData.points);
-        showToast(`🎉 Referral applied! +${BONUS_POINTS} points credited!`);
-        return true;
+
+        showToast(`🎉 Referral applied! +${BONUS_POINTS} bonus points credited!`);
       } catch (err) {
-        if (err?.message === "ALREADY_REFERRED") { if (fromModal) showToast("⚠️ Already applied a referral code."); }
-        else { if (fromModal) showToast("⚠️ Could not complete referral."); }
-        return false;
+        console.error("Referral Transaction Error:", err);
+        if (err?.message === "ALREADY_REFERRED") {
+          showToast("⚠️ You have already applied a referral code.");
+        } else {
+          showToast("⚠️ Could not complete referral. Check Firestore rules.");
+        }
       }
     }
 
     function resetAppStateOnLogout() {
-      if (spinAnimId) { cancelAnimationFrame(spinAnimId); spinAnimId = null; }
-      if (watchTimerInterval) { clearInterval(watchTimerInterval); watchTimerInterval = null; }
+      if (spinAnimId) {
+        cancelAnimationFrame(spinAnimId);
+        spinAnimId = null;
+      }
       isSpinning = false;
-      watchModal.classList.add("hidden");
+      adState.active = false;
+      adState.onClaim = null;
+      adState.currentlyWatching = false;
+      adState.watchStartTime = null;
+
+      adModal.classList.add("hidden");
       referModal.classList.add("hidden");
       withdrawModal.classList.add("hidden");
-      myWithdrawalsModal.classList.add("hidden");
+
       spinBtn.disabled = true;
       spinBtn.innerHTML = `<span class="spin-arrow">▶</span>SPIN`;
     }
 
+    // ================================================================
+    // 11. AUTH STATE OBSERVER
+    // ================================================================
     onAuthStateChanged(auth, async (user) => {
       if (user) {
         try {
           currentUser = user;
           await ensureUserDocument(user, user.displayName || "");
           hydrateDashboard(user, userData);
+
           if (pendingSignupReferralCode) {
             const codeToApply = pendingSignupReferralCode;
             pendingSignupReferralCode = "";
-            await applyReferralCode(codeToApply, false);
+            requestApplyReferralCode(codeToApply, false);
           }
+
           loginContainer.style.display = 'none';
           appContainer.style.display = 'flex';
           appLoader.classList.add('hidden');
-          spinBtn.disabled = isSpinning;
+          spinBtn.disabled = adState.active || isSpinning;
+          refreshBottomBannerAd();
           drawWheel();
         } catch (err) {
-          showToast("⚠️ Firestore error! Check rules.", 4500);
+          console.error("❌ Firestore User Init Error:", err);
+          showToast("⚠️ Firestore error! Check Firestore security rules.", 5000);
           loginContainer.style.display = 'none';
           appContainer.style.display = 'flex';
           appLoader.classList.add('hidden');
           spinBtn.disabled = false;
+          refreshBottomBannerAd();
           drawWheel();
         }
       } else {
-        currentUser = null; userDocRef = null; pendingSignupReferralCode = "";
+        currentUser = null;
+        userDocRef = null;
+        pendingSignupReferralCode = "";
         resetAppStateOnLogout();
         appContainer.style.display = 'none';
         loginContainer.style.display = 'flex';
         appLoader.classList.add('hidden');
       }
-      renderDiagnostics();
     });
 
     // ================================================================
-    // 7. WHEEL DRAWING & SPIN (WITH 10s ANTI-FARMING COOLDOWN)
+    // 12. WHEEL DRAWING
     // ================================================================
     function drawWheel(highlightAlternate = false) {
       const ctx = wheelCanvas.getContext('2d');
@@ -1150,11 +2108,15 @@
       ctx.lineWidth = 3;
       ctx.stroke();
 
-      for (let i = 0; i < 16; i++) {
-        const angle = (i / 16) * 2 * Math.PI + wheelRotation;
-        const bx = CX + Math.cos(angle) * (RADIUS + 8);
-        const by = CY + Math.sin(angle) * (RADIUS + 8);
+      const bulbCount = 16;
+      const bulbRadius = RADIUS + 8;
+      for (let i = 0; i < bulbCount; i++) {
+        const angle = (i / bulbCount) * 2 * Math.PI + wheelRotation;
+        const bx = CX + Math.cos(angle) * bulbRadius;
+        const by = CY + Math.sin(angle) * bulbRadius;
+
         const lit = highlightAlternate ? ((i + Math.floor(wheelRotation * 5)) % 2 === 0) : (i % 2 === 0);
+
         ctx.beginPath();
         ctx.arc(bx, by, 7, 0, 2 * Math.PI);
         ctx.fillStyle = lit ? "#fff9c4" : "#ffb300";
@@ -1173,42 +2135,44 @@
       ctx.stroke();
     }
 
+    // ================================================================
+    // 13. SPIN → SECRET CHANCE SYSTEM → SPONSORED AD → REWARD
+    // ================================================================
     spinBtn.addEventListener('click', () => {
-      lastButtonInteraction = "SPIN";
-      renderDiagnostics();
-      if (isSpinning || !currentUser) return;
-
-      const now = Date.now();
-      if (now - lastSpinTime < SPIN_COOLDOWN_MS) {
-        const waitSec = Math.ceil((SPIN_COOLDOWN_MS - (now - lastSpinTime)) / 1000);
-        return showToast(`⏳ Spin cooldown: wait ${waitSec}s.`);
-      }
-      lastSpinTime = now;
-
+      if (isSpinning || adState.active || !currentUser) return;
       isSpinning = true;
       spinBtn.disabled = true;
       spinBtn.innerHTML = `...`;
 
-      const { index: targetIndex, prize: targetPrize } = decideSpinPrizeForUser();
+      const { index: targetIndex, prize: targetPrize, spinNumber } = decideSpinPrizeForUser();
+
       userData.spinCount = Number(userData.spinCount || 0) + 1;
-      if (userDocRef) updateDoc(userDocRef, { spinCount: increment(1) }).catch(() => {});
+      if (userDocRef) {
+        updateDoc(userDocRef, { spinCount: increment(1) }).catch((e) => {
+          console.warn("spinCount update warning:", e);
+        });
+      }
 
       const jitter = (Math.random() - 0.5) * (SEGMENT_ANGLE * 0.55);
       const segmentMidAngle = targetIndex * SEGMENT_ANGLE + SEGMENT_ANGLE / 2 + jitter;
       const desiredMod = ((-Math.PI / 2 - segmentMidAngle) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
       const currentMod = ((wheelRotation % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+
       let delta = desiredMod - currentMod;
       if (delta < 0) delta += 2 * Math.PI;
 
+      const FULL_TURNS = 7;
       const baseRotation = wheelRotation;
-      const finalRotation = baseRotation + 7 * 2 * Math.PI + delta;
-      const duration = 4200;
+      const finalRotation = baseRotation + FULL_TURNS * 2 * Math.PI + delta;
+
+      const duration = 4500;
       const startTime = performance.now();
 
       function animate(currentTime) {
         const elapsed = currentTime - startTime;
         const progress = Math.min(elapsed / duration, 1);
         const easeOut = 1 - Math.pow(1 - progress, 4);
+
         wheelRotation = baseRotation + (finalRotation - baseRotation) * easeOut;
         drawWheel(true);
 
@@ -1220,125 +2184,87 @@
           wheelRotation = finalRotation % (2 * Math.PI);
           drawWheel(false);
 
-          awardSpinPoints(targetPrize);
-          spinBtn.disabled = false;
-          spinBtn.innerHTML = `<span class="spin-arrow">▶</span>SPIN`;
+          openCompulsoryAdModal({
+            title: `🎡 Spin #${spinNumber} Complete!`,
+            description: `Click "Watch Sponsored Ad" below (${UI_WATCH_LABEL}) to claim your ${targetPrize.label} (${targetPrize.points} pts) prize!`,
+            sourceTag: "spin",
+            onClaim: async () => {
+              await awardSpinPoints(targetPrize);
+            }
+          });
         }
       }
+
       spinAnimId = requestAnimationFrame(animate);
     });
 
     async function awardSpinPoints(prize) {
       if (!userDocRef) return;
-      const pts = prize.points;
+      const pointsToAdd = prize.points;
+
       try {
         await updateDoc(userDocRef, {
-          points: increment(pts), totalEarn: increment(pts), totalEarning: increment(pts)
+          points: increment(pointsToAdd),
+          totalEarn: increment(pointsToAdd),
+          totalEarning: increment(pointsToAdd)
         });
-        userData.points += pts; userData.totalEarn += pts; userData.totalEarning += pts;
+
+        userData.points = (userData.points || 0) + pointsToAdd;
+        userData.totalEarn = (userData.totalEarn || 0) + pointsToAdd;
+        userData.totalEarning = (userData.totalEarning || 0) + pointsToAdd;
         updatePointsUI(userData.points);
-        showToast(`🎉 Spin reward: +${pts} pts (${prize.label})!`);
-      } catch { showToast("⚠️ Could not update points."); }
+        showToast(`🎉 Spin prize claimed: +${pointsToAdd} pts (${prize.label})!`);
+      } catch (err) {
+        console.error("Firestore Spin Error:", err);
+        showToast("⚠️ Could not update points. Check Firestore rules.");
+      }
     }
 
     // ================================================================
-    // 8. WATCH & EARN (+5 PTS / ₹5 PER AD WATCHED)
+    // 14. WATCH ADS BUTTON (+5 PTS)
     // ================================================================
-    function resetWatchModalUI() {
-      if (watchTimerInterval) { clearInterval(watchTimerInterval); watchTimerInterval = null; }
-      watchStartTime = null;
-      watchProgressBar.style.width = "0%";
-      watchStatusText.textContent = `Click the ad above to start watching (${WATCH_AD_DURATION_SEC}s)`;
-      claimWatchRewardBtn.disabled = true;
-      claimWatchRewardBtn.textContent = `✅ Claim +${WATCH_EARN_POINTS} Points`;
-      watchAdLink.href = SMARTLINK_CONFIG.url;
-    }
+    btnWatchAd.addEventListener('click', () => {
+      if (adState.active || isSpinning || !currentUser) return;
 
-    function startWatchAdTimer() {
-      if (watchTimerInterval) return;
-      watchStartTime = Date.now();
+      openCompulsoryAdModal({
+        title: "📺 Rewarded Ad",
+        description: `Click "Watch Sponsored Ad" below (${UI_WATCH_LABEL}) to earn +${WATCH_AD_REWARD_POINTS} points!`,
+        sourceTag: "watch",
+        onClaim: async () => {
+          if (!userDocRef) return;
+          const REWARD_POINTS = WATCH_AD_REWARD_POINTS;
+          try {
+            await updateDoc(userDocRef, {
+              points: increment(REWARD_POINTS),
+              totalEarn: increment(REWARD_POINTS),
+              totalEarning: increment(REWARD_POINTS)
+            });
 
-      // Android-safe setInterval using Date.now()
-      watchTimerInterval = setInterval(() => {
-        const elapsed = Date.now() - watchStartTime;
-        const totalMs = WATCH_AD_DURATION_SEC * 1000;
-        const pct = Math.min((elapsed / totalMs) * 100, 100);
-        const rem = Math.max(0, Math.ceil((totalMs - elapsed) / 1000));
-
-        watchProgressBar.style.width = `${pct.toFixed(1)}%`;
-
-        if (elapsed >= totalMs) {
-          clearInterval(watchTimerInterval);
-          watchTimerInterval = null;
-          watchStatusText.textContent = "✅ Ad watched! Tap Claim +5 Points below.";
-          claimWatchRewardBtn.disabled = false;
-        } else {
-          watchStatusText.textContent = `👀 Watching ad... ${rem}s remaining`;
+            userData.points = (userData.points || 0) + REWARD_POINTS;
+            userData.totalEarn = (userData.totalEarn || 0) + REWARD_POINTS;
+            userData.totalEarning = (userData.totalEarning || 0) + REWARD_POINTS;
+            updatePointsUI(userData.points);
+            showToast(`📺 Ad reward credited: +${REWARD_POINTS} points!`);
+          } catch (err) {
+            console.error("Ad Reward Error:", err);
+            showToast("⚠️ Failed to credit points. Check Firestore rules.");
+          }
         }
-      }, 250);
-    }
-
-    btnWatchEarn.addEventListener('click', () => {
-      lastButtonInteraction = "Watch & Earn";
-      renderDiagnostics();
-      if (!currentUser || !userDocRef) return;
-
-      const now = Date.now();
-      if (now - lastWatchRewardTime < WATCH_AD_COOLDOWN_MS) {
-        const waitSec = Math.ceil((WATCH_AD_COOLDOWN_MS - (now - lastWatchRewardTime)) / 1000);
-        return showToast(`⏳ Watch & Earn cooldown: wait ${waitSec}s.`);
-      }
-
-      resetWatchModalUI();
-      watchModal.classList.remove("hidden");
-    });
-
-    watchAdLink.addEventListener('click', () => {
-      smartlinkAttemptCount++;
-      lastSmartlinkAttempt = new Date().toLocaleTimeString();
-      renderDiagnostics();
-      watchStatusText.textContent = `⏳ Ad opened! Timer running (${WATCH_AD_DURATION_SEC}s)...`;
-      startWatchAdTimer();
-    });
-
-    claimWatchRewardBtn.addEventListener('click', async () => {
-      if (!userDocRef || claimWatchRewardBtn.disabled) return;
-      claimWatchRewardBtn.disabled = true;
-
-      const pts = WATCH_EARN_POINTS; // 5 pts (₹5)
-      try {
-        await updateDoc(userDocRef, {
-          points: increment(pts), totalEarn: increment(pts), totalEarning: increment(pts)
-        });
-        userData.points += pts; userData.totalEarn += pts; userData.totalEarning += pts;
-        updatePointsUI(userData.points);
-        lastWatchRewardTime = Date.now();
-        showToast(`📺 Watch & Earn credited: +${pts} points (₹5)!`);
-      } catch {
-        showToast("⚠️ Failed to credit watch reward.");
-      } finally {
-        if (watchTimerInterval) { clearInterval(watchTimerInterval); watchTimerInterval = null; }
-        watchModal.classList.add("hidden");
-      }
-    });
-
-    closeWatchModalBtn.addEventListener('click', () => {
-      resetWatchModalUI();
-      watchModal.classList.add("hidden");
+      });
     });
 
     // ================================================================
-    // 9. REFERRAL (25 PTS)
+    // 15. REFERRAL MODAL & SYSTEM
     // ================================================================
     btnRefer.addEventListener('click', async () => {
-      lastButtonInteraction = "Refer & Earn"; renderDiagnostics();
       if (!currentUser) return;
       const code = (userData.myReferralCode || generateReferralCode(currentUser.uid)).toUpperCase();
       userData.myReferralCode = code;
       referralCodeDisplay.textContent = code;
+
       await ensureUserReferralCodeDoc(currentUser.uid, code);
 
-      if (userData.referredBy) {
+      if (userData.referredBy && userData.referredBy !== "") {
         applyReferralSection.style.display = "none";
         referralStatusText.style.display = "block";
         referralStatusText.textContent = `✅ Referred by: ${userData.referredBy}`;
@@ -1347,11 +2273,13 @@
         referralStatusText.style.display = "none";
         applyReferralInput.value = "";
       }
+
       referModal.classList.remove('hidden');
     });
 
     copyReferralBtn.addEventListener('click', () => {
-      navigator.clipboard.writeText(referralCodeDisplay.textContent)
+      const code = referralCodeDisplay.textContent;
+      navigator.clipboard.writeText(code)
         .then(() => showToast("📋 Referral code copied!"))
         .catch(() => showToast("⚠️ Could not copy code."));
     });
@@ -1359,33 +2287,42 @@
     applyReferralBtn.addEventListener('click', async () => {
       const code = applyReferralInput.value.trim().toUpperCase();
       if (!code) return showToast("⚠️ Enter a referral code first.");
+
       applyReferralBtn.disabled = true;
       applyReferralBtn.textContent = "Checking...";
-      const ok = await applyReferralCode(code, true);
+
+      const started = await requestApplyReferralCode(code, true);
+
       applyReferralBtn.disabled = false;
       applyReferralBtn.textContent = `Apply Referral Code (+${REFERRAL_BONUS_POINTS} pts)`;
-      if (ok) {
-        applyReferralSection.style.display = "none";
-        referralStatusText.style.display = "block";
-        referralStatusText.textContent = `✅ Referred by: ${code}`;
+
+      if (started) {
+        applyReferralInput.value = "";
       }
     });
 
-    closeReferModalBtn.addEventListener('click', () => referModal.classList.add('hidden'));
+    closeReferModalBtn.addEventListener('click', () => {
+      referModal.classList.add('hidden');
+    });
 
     // ================================================================
-    // 10. WITHDRAWAL SYSTEM
+    // 16. UPDATED WITHDRAWAL SYSTEM (PHONEPE, BHIM UPI, GPAY REDEEM CODE)
     // ================================================================
     function renderWithdrawModal() {
       const methodCfg = WITHDRAW_METHODS[selectedWithdrawMethod];
-      withdrawMethodSelector.querySelectorAll('.select-chip').forEach(chip => {
+
+      // Highlight active method
+      withdrawMethodSelector.querySelectorAll('.select-chip').forEach((chip) => {
         chip.classList.toggle('active', chip.dataset.method === selectedWithdrawMethod);
       });
 
-      if (!methodCfg.tiers.find(t => t.pts === selectedWithdrawTier)) {
+      // Ensure selectedWithdrawTier belongs to current method
+      const validTier = methodCfg.tiers.find(t => t.pts === selectedWithdrawTier);
+      if (!validTier) {
         selectedWithdrawTier = methodCfg.tiers[0].pts;
       }
 
+      // Toggle input visibility
       if (methodCfg.type === "upi") {
         withdrawUpiGroup.style.display = "block";
         withdrawContactGroup.style.display = "none";
@@ -1396,25 +2333,33 @@
         if (!redeemContactInput.value) redeemContactInput.value = userData.email || "";
       }
 
+      // Render tier options
       withdrawTierSelector.innerHTML = "";
       const currentPts = Number(userData.points || 0);
-      methodCfg.tiers.forEach(tier => {
+      methodCfg.tiers.forEach((tier) => {
         const chip = document.createElement('div');
         const canAfford = currentPts >= tier.pts;
         chip.className = "select-chip" + (selectedWithdrawTier === tier.pts ? " active" : "");
         if (!canAfford) chip.style.opacity = "0.55";
+
         const subLabel = methodCfg.type === "redeem" ? `₹${tier.inr} Code` : `₹${tier.inr}`;
         chip.innerHTML = `${tier.pts} pts<span class="chip-sub">${subLabel}</span>`;
+
         chip.addEventListener('click', () => {
-          if (!canAfford) return showToast(`⚠️ Need ${tier.pts} points for ${subLabel}.`);
+          if (!canAfford) {
+            showToast(`⚠️ Need ${tier.pts} points for ${subLabel}. You have ${currentPts}.`);
+            return;
+          }
           selectedWithdrawTier = tier.pts;
           renderWithdrawModal();
         });
+
         withdrawTierSelector.appendChild(chip);
       });
     }
 
-    withdrawMethodSelector.querySelectorAll('.select-chip').forEach(chip => {
+    // Method selector clicks
+    withdrawMethodSelector.querySelectorAll('.select-chip').forEach((chip) => {
       chip.addEventListener('click', () => {
         selectedWithdrawMethod = chip.dataset.method;
         selectedWithdrawTier = WITHDRAW_METHODS[selectedWithdrawMethod].tiers[0].pts;
@@ -1423,15 +2368,21 @@
     });
 
     btnWithdraw.addEventListener('click', () => {
-      lastButtonInteraction = "Withdraw"; renderDiagnostics();
       if (!currentUser) return;
       const pts = Number(userData.points || 0);
-      if (pts < 950) return showToast(`⚠️ Minimum 950 points required (1050 for UPI). You have ${pts}.`);
+      if (pts < 950) {
+        return showToast(`⚠️ Minimum 950 points required for Redeem Code (1050 for UPI). You have ${pts}.`);
+      }
 
+      // Pick first affordable tier for current method, or fallback to redeem 950
       const methodCfg = WITHDRAW_METHODS[selectedWithdrawMethod];
       const affordable = methodCfg.tiers.find(t => pts >= t.pts);
-      if (affordable) selectedWithdrawTier = affordable.pts;
-      else { selectedWithdrawMethod = "redeem"; selectedWithdrawTier = 950; }
+      if (affordable) {
+        selectedWithdrawTier = affordable.pts;
+      } else {
+        selectedWithdrawMethod = "redeem";
+        selectedWithdrawTier = 950;
+      }
 
       renderWithdrawModal();
       withdrawModal.classList.remove('hidden');
@@ -1439,23 +2390,28 @@
 
     submitWithdrawBtn.addEventListener('click', async () => {
       if (!userDocRef || !currentUser) return;
+
       const methodCfg = WITHDRAW_METHODS[selectedWithdrawMethod];
       const tier = methodCfg.tiers.find(t => t.pts === selectedWithdrawTier);
-      if (!tier) return showToast("⚠️ Select a valid package.");
+      if (!tier) return showToast("⚠️ Please select a valid package.");
 
-      let upi = "", redeemContact = "";
+      let upi = "";
+      let redeemContact = "";
+
       if (methodCfg.type === "upi") {
         upi = upiInput.value.trim();
         if (!upi) return showToast(`⚠️ Please enter your ${methodCfg.label} UPI ID.`);
       } else {
         redeemContact = redeemContactInput.value.trim();
-        if (!redeemContact) return showToast("⚠️ Enter Email or Phone for GPay Redeem Code.");
+        if (!redeemContact) return showToast("⚠️ Enter Email or Phone number for GPay Redeem Code.");
       }
 
-      submitWithdrawBtn.disabled = true; submitWithdrawBtn.textContent = "Processing...";
+      submitWithdrawBtn.disabled = true;
+      submitWithdrawBtn.textContent = "Processing...";
 
       try {
         const selfRef = doc(db, "users", currentUser.uid);
+
         await runTransaction(db, async (transaction) => {
           const snap = await transaction.get(selfRef);
           if (!snap.exists()) throw new Error("User doc missing");
@@ -1465,74 +2421,80 @@
 
           const newPts = pts - tier.pts;
           const existingRequests = Array.isArray(data.withdrawalRequest) ? [...data.withdrawalRequest] : [];
-          existingRequests.push({ withdrawalRequest: String(tier.inr), points: tier.pts, method: selectedWithdrawMethod });
+          existingRequests.push({
+            withdrawalRequest: String(tier.inr),
+            points: tier.pts,
+            method: selectedWithdrawMethod
+          });
 
-          const updates = { points: newPts, withdrawalRequest: existingRequests };
+          const updates = {
+            points: newPts,
+            withdrawalRequest: existingRequests
+          };
           if (methodCfg.type === "upi") updates.upiID = upi;
           if (methodCfg.type === "redeem") updates.email = redeemContact;
+
           transaction.update(selfRef, updates);
         });
 
+        // Add record to withdrawalRequests collection
         await addDoc(collection(db, "withdrawalRequests"), {
-          amount: tier.inr, points: tier.pts, status: "pending",
-          method: selectedWithdrawMethod, methodLabel: methodCfg.label,
-          upi, upiID: upi, redeemContact, uid: currentUser.uid, requestedAt: serverTimestamp()
+          amount: tier.inr,
+          points: tier.pts,
+          status: "pending",
+          method: selectedWithdrawMethod,
+          methodLabel: methodCfg.label,
+          upi: upi,
+          upiID: upi,
+          redeemContact: redeemContact,
+          uid: currentUser.uid,
+          requestedAt: serverTimestamp()
         });
 
-        userData.points -= tier.pts;
+        // Update local state
+        userData.points = Number(userData.points || 0) - tier.pts;
         if (methodCfg.type === "upi") userData.upiID = upi;
         if (methodCfg.type === "redeem") userData.email = redeemContact;
         if (!Array.isArray(userData.withdrawalRequest)) userData.withdrawalRequest = [];
-        userData.withdrawalRequest.push({ withdrawalRequest: String(tier.inr), points: tier.pts, method: selectedWithdrawMethod });
+        userData.withdrawalRequest.push({
+          withdrawalRequest: String(tier.inr),
+          points: tier.pts,
+          method: selectedWithdrawMethod
+        });
+
         updatePointsUI(userData.points);
 
         showToast(`✅ ₹${tier.inr} ${methodCfg.label} request submitted!`);
         withdrawModal.classList.add("hidden");
+        upiInput.value = '';
+        redeemContactInput.value = '';
       } catch (err) {
-        if (err?.message === "INSUFFICIENT_POINTS") showToast("⚠️ Insufficient points.");
-        else showToast("⚠️ Withdrawal failed. Check Firestore rules.");
-      } finally {
-        submitWithdrawBtn.disabled = false; submitWithdrawBtn.textContent = "Request Withdrawal";
-      }
-    });
-
-    myWithdrawalsBtn.addEventListener('click', async () => {
-      if (!currentUser) return;
-      myWithdrawalsModal.classList.remove('hidden');
-      myWithdrawalsList.innerHTML = `<div style="color:var(--text-dim); text-align:center;">Loading...</div>`;
-
-      try {
-        const q = query(collection(db, "withdrawalRequests"), where("uid", "==", currentUser.uid));
-        const snap = await getDocs(q);
-        const items = [];
-        snap.forEach(d => items.push({ id: d.id, ...d.data() }));
-        items.sort((a, b) => (b.requestedAt?.toMillis ? b.requestedAt.toMillis() : 0) - (a.requestedAt?.toMillis ? a.requestedAt.toMillis() : 0));
-
-        if (items.length === 0) {
-          myWithdrawalsList.innerHTML = `<div style="color:var(--text-dim); text-align:center;">No withdrawal requests yet.</div>`;
-          return;
+        console.error("Withdrawal Error:", err);
+        if (err?.message === "INSUFFICIENT_POINTS") {
+          showToast("⚠️ Insufficient points for this package.");
+        } else {
+          showToast("⚠️ Withdrawal failed. Check Firestore rules.");
         }
-
-        myWithdrawalsList.innerHTML = items.map(w => `
-          <div class="history-card">
-            <strong>₹${w.amount} (${w.points || '—'} pts)</strong> — ${w.methodLabel || w.method || 'UPI'} •
-            <span style="color:${w.status === 'approved' ? '#4ade80' : w.status === 'rejected' ? '#f87171' : '#facc15'}; font-weight:800;">
-              ${(w.status || 'pending').toUpperCase()}
-            </span>
-            ${w.redeemCode ? `<br>GPay Redeem Code: <span class="history-code">${w.redeemCode}</span>` : ''}
-            ${w.txnRef ? `<br>Ref: ${w.txnRef}` : ''}
-          </div>
-        `).join('');
-      } catch {
-        myWithdrawalsList.innerHTML = `<div style="color:#f87171; text-align:center;">Failed to load history.</div>`;
+      } finally {
+        submitWithdrawBtn.disabled = false;
+        submitWithdrawBtn.textContent = "Request Withdrawal";
       }
     });
 
-    closeWithdrawModalBtn.addEventListener('click', () => withdrawModal.classList.add('hidden'));
-    closeMyWithdrawalsBtn.addEventListener('click', () => myWithdrawalsModal.classList.add('hidden'));
+    closeWithdrawModalBtn.addEventListener('click', () => {
+      withdrawModal.classList.add('hidden');
+    });
 
+    // Periodic banner creative refresh every 15s
+    setInterval(() => {
+      if (currentUser && !adState.active) {
+        refreshBottomBannerAd();
+      }
+    }, 15000);
+
+    // Initial draw & banner setup
+    refreshBottomBannerAd();
     drawWheel(false);
-    renderDiagnostics();
   </script>
 </body>
 </html>
