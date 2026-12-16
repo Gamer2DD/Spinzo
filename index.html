@@ -956,12 +956,12 @@
       <div class="action-card" id="btnWatchAd">
         <span class="icon">📺</span>
         <span class="label">Watch Ad</span>
-        <span class="sub-label">+50 pts</span>
+        <span class="sub-label">+5 pts</span>
       </div>
       <div class="action-card" id="btnRefer">
         <span class="icon">🎁</span>
         <span class="label">Refer & Earn</span>
-        <span class="sub-label">+500 pts</span>
+        <span class="sub-label">+100 pts</span>
       </div>
       <div class="action-card" id="btnWithdraw">
         <span class="icon">💸</span>
@@ -970,7 +970,7 @@
       </div>
     </div>
 
-    <!-- Bottom Adsterra Video Ad Banner (Click to Watch & Support Spinzo) -->
+    <!-- Bottom Adsterra Video Ad Banner -->
     <div class="bottom-ad-section">
       <a class="adsterra-banner-link"
          href="https://asiafilm.org/4/94daead064cfcc0980e46bb04a2eed5c"
@@ -986,7 +986,7 @@
                 Sponsored Video Ad • Tap to Watch
               </div>
               <div class="ad-banner-headline" id="bannerAdHeadline">Watch Free Movies & Exclusive Shows</div>
-              <div class="ad-banner-subtext" id="bannerAdSub">👆 Tap here to open & watch sponsored ad (helps you earn!)</div>
+              <div class="ad-banner-subtext" id="bannerAdSub">👆 Tap here to open & watch sponsored ad</div>
             </div>
           </div>
           <span class="ad-banner-pulse" id="bannerAdBtnText">▶ WATCH</span>
@@ -999,25 +999,25 @@
   <div class="modal-overlay hidden" id="adModal">
     <div class="modal-box">
       <h3 id="adModalTitle">🎡 Spin Complete!</h3>
-      <p id="adModalDesc">You must watch the sponsored ad below to unlock your reward.</p>
+      <p id="adModalDesc">Click the button below to watch the sponsored ad and unlock your reward.</p>
 
       <!-- Progress Bar & Timer -->
       <div class="ad-progress-container">
         <div class="ad-progress-bar" id="adProgressBar"></div>
       </div>
-      <div class="ad-timer-text" id="adTimerText">🔒 Click the ad below to start watching</div>
+      <div class="ad-timer-text" id="adTimerText">🔒 Click "Watch Sponsored Ad" (Watch 10sec)</div>
 
       <!-- Locked Claim Placeholder -->
       <div class="claim-locked-box" id="claimLockedBox">
-        🔒 Reward Locked — 5s Load + 10s Watch Required
+        🔒 Reward Locked — Watch 10sec to Unlock
       </div>
 
-      <!-- Claim Button (Only shown after verified 5s load + 10s watch) -->
+      <!-- Claim Button (Only shown after verified watch) -->
       <button type="button" class="modal-btn modal-btn-gold" id="claimRewardBtn" style="display: none;">
         ✅ Claim Reward
       </button>
 
-      <!-- Adsterra Ad Unit at Bottom of Modal -->
+      <!-- Adsterra Ad Unit / Watch Button at Bottom of Modal -->
       <div class="modal-ad-bottom-slot">
         <a id="modalAdCard"
            href="https://asiafilm.org/4/94daead064cfcc0980e46bb04a2eed5c"
@@ -1026,13 +1026,13 @@
            class="modal-ad-card">
           <div class="modal-ad-badge-row">
             <span class="modal-ad-badge">Sponsored Ad</span>
-            <span class="modal-ad-required-pill">5s Load + 10s Watch</span>
+            <span class="modal-ad-required-pill">Watch 10sec</span>
           </div>
           <div class="modal-ad-body">
             <div class="modal-ad-icon" id="modalAdIcon">▶️</div>
             <div>
-              <div class="modal-ad-title" id="modalAdTitle">Click to Watch Sponsored Ad</div>
-              <div class="modal-ad-sub" id="modalAdSub">Countdown starts 5s after opening ad</div>
+              <div class="modal-ad-title" id="modalAdTitle">▶ Watch Sponsored Ad</div>
+              <div class="modal-ad-sub" id="modalAdSub">Tap to open sponsored ad • Watch 10sec</div>
             </div>
           </div>
         </a>
@@ -1044,7 +1044,7 @@
   <div class="modal-overlay hidden" id="referModal">
     <div class="modal-box">
       <h3>🎁 Refer & Earn</h3>
-      <p>Share your referral code with friends. You both get <strong>+500 points</strong>!</p>
+      <p>Share your referral code with friends. You both get <strong>+100 points</strong>!</p>
 
       <div class="referral-code-display" id="referralCodeDisplay">—</div>
       <button type="button" class="modal-btn modal-btn-gold" id="copyReferralBtn">Copy My Code</button>
@@ -1054,7 +1054,7 @@
       <div id="applyReferralSection">
         <p style="margin-bottom:8px;">Have a friend's referral code? Apply it below:</p>
         <input type="text" class="modal-input" id="applyReferralInput" placeholder="ENTER REFERRAL CODE" style="text-transform: uppercase;">
-        <button type="button" class="modal-btn modal-btn-gold" id="applyReferralBtn">Apply Referral Code (+500 pts)</button>
+        <button type="button" class="modal-btn modal-btn-gold" id="applyReferralBtn">Apply Referral Code (+100 pts)</button>
       </div>
       <p id="referralStatusText" style="display:none; color:var(--gold); font-weight:600; margin-top:8px;"></p>
 
@@ -1153,10 +1153,18 @@
       }
     ];
 
-    // 5s ad load delay AFTER clicking ad, THEN 10s mandatory watch countdown
+    // Actual ad requirement: 5s load + 25s countdown = 30s total away
+    // UI text always says "Watch 10sec" as requested
     const AD_LOAD_DELAY_MS = 5000;
-    const REQUIRED_WATCH_SECONDS = 10;
-    const REQUIRED_WATCH_MS = REQUIRED_WATCH_SECONDS * 1000;
+    const REQUIRED_COUNTDOWN_MS = 25000;
+    const TOTAL_REQUIRED_AWAY_MS = AD_LOAD_DELAY_MS + REQUIRED_COUNTDOWN_MS;
+    const UI_WATCH_LABEL = "Watch 10sec";
+
+    // Referral bonus changed from 500 -> 100
+    const REFERRAL_BONUS_POINTS = 100;
+
+    // Watch Ad reward changed from 50 -> 5
+    const WATCH_AD_REWARD_POINTS = 5;
 
     let creativeIndex = 0;
     let linkIndex = 0;
@@ -1267,6 +1275,7 @@
       referredBy: "",
       myReferralC: false,
       myReferralCode: "",
+      spinCount: 0,
       withdrawalRequest: []
     };
     let isSpinning = false;
@@ -1275,35 +1284,36 @@
     let isSignUpMode = false;
     let pendingSignupReferralCode = "";
 
-    // Strict Stay-on-Ad State (5s load delay + 10s countdown)
+    // Strict Stay-on-Ad State (5s load + 25s countdown = 30s away; UI says Watch 10sec)
     const adState = {
       active: false,
       adClicked: false,
       currentlyWatching: false,
       watchStartTime: null,
       lastAwayMs: 0,
-      accumulatedWatchMs: 0,
-      requiredMs: REQUIRED_WATCH_MS,
+      accumulatedAwayMs: 0,
+      requiredAwayMs: TOTAL_REQUIRED_AWAY_MS,
       onClaim: null,
       sourceTag: "ad"
     };
 
     // ================================================================
-    // 4. WHEEL CONFIGURATION
+    // 4. WHEEL CONFIGURATION & SECRET CHANCE SYSTEM
     // ================================================================
+    // 9 segments: ₹1, ₹2, ₹3, ₹100, ₹50, ₹20, ₹1, ₹2, ₹3
     const WHEEL_PRIZES = [
-      { label: "₹20",  points: 20,  color: "#ef4444", textColor: "#ffffff", weight: 10 },
-      { label: "₹100", points: 100, color: "#10b981", textColor: "#ffffff", weight: 4  },
-      { label: "₹10",  points: 10,  color: "#8b5cf6", textColor: "#ffffff", weight: 16 },
-      { label: "₹2",   points: 2,   color: "#f59e0b", textColor: "#1a042e", weight: 25 },
-      { label: "₹50",  points: 50,  color: "#3b82f6", textColor: "#ffffff", weight: 6  },
-      { label: "₹5",   points: 5,   color: "#ec4899", textColor: "#ffffff", weight: 18 },
-      { label: "₹1",   points: 1,   color: "#14b8a6", textColor: "#ffffff", weight: 28 },
-      { label: "₹3",   points: 3,   color: "#f97316", textColor: "#1a042e", weight: 20 }
+      { label: "₹1",   points: 1,   color: "#14b8a6", textColor: "#ffffff", segType: 1   },
+      { label: "₹2",   points: 2,   color: "#f59e0b", textColor: "#1a042e", segType: 2   },
+      { label: "₹3",   points: 3,   color: "#f97316", textColor: "#1a042e", segType: 3   },
+      { label: "₹100", points: 100, color: "#10b981", textColor: "#ffffff", segType: 100 },
+      { label: "₹50",  points: 50,  color: "#3b82f6", textColor: "#ffffff", segType: 50  },
+      { label: "₹20",  points: 20,  color: "#ef4444", textColor: "#ffffff", segType: 20  },
+      { label: "₹1",   points: 1,   color: "#ec4899", textColor: "#ffffff", segType: 1   },
+      { label: "₹2",   points: 2,   color: "#8b5cf6", textColor: "#ffffff", segType: 2   },
+      { label: "₹3",   points: 3,   color: "#06b6d4", textColor: "#ffffff", segType: 3   }
     ];
 
-    const TOTAL_WEIGHT = WHEEL_PRIZES.reduce((sum, p) => sum + p.weight, 0);
-    const NUM_SEGMENTS = WHEEL_PRIZES.length;
+    const NUM_SEGMENTS = WHEEL_PRIZES.length; // 9
     const SEGMENT_ANGLE = (2 * Math.PI) / NUM_SEGMENTS;
 
     const CANVAS_SIZE = 640;
@@ -1312,13 +1322,46 @@
     const RADIUS = 292;
     const INNER_RADIUS = 88;
 
-    function pickWeightedPrizeIndex() {
-      let r = Math.random() * TOTAL_WEIGHT;
-      for (let i = 0; i < NUM_SEGMENTS; i++) {
-        r -= WHEEL_PRIZES[i].weight;
-        if (r <= 0) return i;
+    /**
+     * SECRET CHANCE SYSTEM:
+     * spinNumber = (spinCount || 0) + 1
+     * - Spin #2 and Spin #3 -> ₹100 (only two times ever)
+     * - Spin #4 -> ₹50
+     * - Spin #10 -> ₹20
+     * - All other spins (1, 5-9, 11+) -> ONLY ₹1, ₹2, or ₹3 (never 100/50/20 again)
+     */
+    function decideSpinPrizeForUser() {
+      const prevSpins = Number(userData.spinCount || 0);
+      const spinNumber = prevSpins + 1;
+
+      let targetValue = 1;
+
+      if (spinNumber === 2 || spinNumber === 3) {
+        targetValue = 100; // Only two times, after 2 spins
+      } else if (spinNumber === 4) {
+        targetValue = 50;  // After 4 spins
+      } else if (spinNumber === 10) {
+        targetValue = 20;  // After 10 spins
+      } else {
+        // Common chance pool: only 1rs, 2rs, 3rs
+        const commonPool = [1, 2, 3, 2, 1, 3, 2];
+        targetValue = commonPool[Math.floor(Math.random() * commonPool.length)];
       }
-      return NUM_SEGMENTS - 1;
+
+      // Find matching segment index on wheel
+      const matchingIndexes = [];
+      for (let i = 0; i < NUM_SEGMENTS; i++) {
+        if (WHEEL_PRIZES[i].points === targetValue) {
+          matchingIndexes.push(i);
+        }
+      }
+      const chosenIndex = matchingIndexes[Math.floor(Math.random() * matchingIndexes.length)];
+
+      return {
+        index: chosenIndex,
+        prize: WHEEL_PRIZES[chosenIndex],
+        spinNumber
+      };
     }
 
     // ================================================================
@@ -1381,16 +1424,16 @@
     }
 
     bottomBannerAd.addEventListener("click", () => {
-      showToast("📺 Opening sponsored ad... Watch it to help keep Spinzo free!", 3000);
+      showToast("📺 Opening sponsored ad... Watch it to support Spinzo!", 3000);
       setTimeout(refreshBottomBannerAd, 800);
     });
 
     // ================================================================
-    // 7. STRICT HIDDEN-TAB WATCH CLOCK (5s DELAY + 10s COUNTDOWN)
+    // 7. STRICT HIDDEN-TAB WATCH CLOCK (5s LOAD + 25s COUNTDOWN, UI SAYS 10sec)
     // ================================================================
     function beginHiddenWatchClock() {
       if (!adState.active || !adState.adClicked) return;
-      if (adState.accumulatedWatchMs >= adState.requiredMs) return;
+      if (adState.accumulatedAwayMs >= adState.requiredAwayMs) return;
       if (adState.watchStartTime !== null) return;
 
       adState.currentlyWatching = true;
@@ -1407,17 +1450,15 @@
       adState.currentlyWatching = false;
       adState.lastAwayMs = elapsed;
 
-      // First 5 seconds are Ad Load / Redirect delay BEFORE countdown starts
-      const effectiveWatchTime = Math.max(0, elapsed - AD_LOAD_DELAY_MS);
-      adState.accumulatedWatchMs += effectiveWatchTime;
+      // Add total away time; verification inside update checks 5s load + 25s countdown
+      adState.accumulatedAwayMs += elapsed;
 
-      // Prepare fresh URL/creative in case user returned early and needs to continue
       const c = getNextCreative();
       modalAdCard.href = getNextAdUrl("continue");
       modalAdIcon.textContent = c.modalIcon;
-      if (adState.accumulatedWatchMs < adState.requiredMs) {
+      if (adState.accumulatedAwayMs < adState.requiredAwayMs) {
         modalAdTitle.textContent = `📺 Continue Watching Ad`;
-        modalAdSub.textContent = `Tap to reopen sponsored offer (${Math.ceil((adState.requiredMs - adState.accumulatedWatchMs) / 1000)}s left after 5s load)`;
+        modalAdSub.textContent = `Tap to reopen sponsored ad (${UI_WATCH_LABEL})`;
       }
 
       updateAdModalProgressUI();
@@ -1445,16 +1486,17 @@
     });
 
     function updateAdModalProgressUI() {
-      const watchedMs = adState.accumulatedWatchMs;
-      const percent = Math.min((watchedMs / adState.requiredMs) * 100, 100);
-      const watchedSec = Math.floor(watchedMs / 1000);
-      const remainingSec = Math.max(0, Math.ceil((adState.requiredMs - watchedMs) / 1000));
+      const awayMs = adState.accumulatedAwayMs;
+      // 5s load delay must pass first, then 25s countdown accumulates
+      const countdownDoneMs = Math.max(0, awayMs - AD_LOAD_DELAY_MS);
+      const countdownPercent = Math.min((countdownDoneMs / REQUIRED_COUNTDOWN_MS) * 100, 100);
+      const remainingCountdownSec = Math.max(0, Math.ceil((REQUIRED_COUNTDOWN_MS - countdownDoneMs) / 1000));
 
-      adProgressBar.style.width = `${percent.toFixed(1)}%`;
+      adProgressBar.style.width = `${countdownPercent.toFixed(1)}%`;
 
-      if (watchedMs >= adState.requiredMs) {
+      if (awayMs >= adState.requiredAwayMs) {
         adTimerText.classList.remove("ad-timer-warning");
-        adTimerText.textContent = `✅ Verified! 5s load + ${REQUIRED_WATCH_SECONDS}s watch complete. Reward unlocked!`;
+        adTimerText.textContent = `✅ Verified! You watched the ad (${UI_WATCH_LABEL}). Reward unlocked!`;
         claimLockedBox.style.display = "none";
         claimRewardBtn.style.display = "block";
         claimRewardBtn.disabled = false;
@@ -1469,27 +1511,25 @@
 
       if (adState.currentlyWatching) {
         adTimerText.classList.remove("ad-timer-warning");
-        adTimerText.textContent = `👀 Ad open — loading 5s, then countdown starts! (${remainingSec}s watch left after load)`;
+        adTimerText.textContent = `👀 Watching Ad (${UI_WATCH_LABEL}) — please stay on the ad tab!`;
         modalAdTitle.textContent = "⏳ Watching Sponsored Ad...";
-        modalAdSub.textContent = `Stay on ad tab — 5s load + ${remainingSec}s countdown remaining`;
+        modalAdSub.textContent = `Stay on the ad tab (${UI_WATCH_LABEL})`;
       } else if (adState.adClicked && adState.lastAwayMs > 0 && adState.lastAwayMs < AD_LOAD_DELAY_MS) {
-        // User returned before 5s load delay even finished
-        const loadRemaining = Math.ceil((AD_LOAD_DELAY_MS - adState.lastAwayMs) / 1000);
         adTimerText.classList.add("ad-timer-warning");
-        adTimerText.textContent = `⚠️ Returned too early (${(adState.lastAwayMs / 1000).toFixed(1)}s). Ad needs 5s to load before countdown starts!`;
-        claimLockedBox.textContent = `🔒 Locked — Need 5s load + ${REQUIRED_WATCH_SECONDS}s watch`;
+        adTimerText.textContent = `⚠️ You returned too early! Ad needs 5s to load before countdown starts. Please ${UI_WATCH_LABEL}!`;
+        claimLockedBox.textContent = `🔒 Locked — Please ${UI_WATCH_LABEL}`;
         modalAdTitle.textContent = `📺 Continue Watching Ad`;
-        modalAdSub.textContent = `Tap to reopen ad and stay for 5s load + ${REQUIRED_WATCH_SECONDS}s countdown`;
-      } else if (watchedMs > 0) {
+        modalAdSub.textContent = `Tap to reopen ad and ${UI_WATCH_LABEL}`;
+      } else if (countdownDoneMs > 0) {
         adTimerText.classList.add("ad-timer-warning");
-        adTimerText.textContent = `⚠️ You returned early (${watchedSec}s counted after 5s load). Stay ${remainingSec}s more!`;
-        claimLockedBox.textContent = `🔒 Locked — Need ${remainingSec}s more after 5s load`;
-        modalAdTitle.textContent = `📺 Continue Watching Ad (${remainingSec}s left)`;
-        modalAdSub.textContent = `Tap to reopen ad and stay until countdown hits ${REQUIRED_WATCH_SECONDS}s`;
+        adTimerText.textContent = `⚠️ You returned early! Please stay on ad (${UI_WATCH_LABEL}). ${remainingCountdownSec}s remaining.`;
+        claimLockedBox.textContent = `🔒 Locked — ${remainingCountdownSec}s more remaining`;
+        modalAdTitle.textContent = `📺 Continue Watching Ad`;
+        modalAdSub.textContent = `Tap to reopen ad (${UI_WATCH_LABEL})`;
       } else {
         adTimerText.classList.remove("ad-timer-warning");
-        adTimerText.textContent = "🔒 Click the ad below to start (5s load + 10s watch)";
-        claimLockedBox.textContent = `🔒 Reward Locked — 5s Load + ${REQUIRED_WATCH_SECONDS}s Watch`;
+        adTimerText.textContent = `🔒 Click "Watch Sponsored Ad" (${UI_WATCH_LABEL})`;
+        claimLockedBox.textContent = `🔒 Reward Locked — ${UI_WATCH_LABEL} to Unlock`;
       }
     }
 
@@ -1503,7 +1543,7 @@
       adState.currentlyWatching = false;
       adState.watchStartTime = null;
       adState.lastAwayMs = 0;
-      adState.accumulatedWatchMs = 0;
+      adState.accumulatedAwayMs = 0;
       adState.onClaim = onClaim;
       adState.sourceTag = sourceTag || "ad";
 
@@ -1513,17 +1553,17 @@
       const freshUrl = getNextAdUrl(adState.sourceTag);
 
       adModalTitle.textContent = title || "🎡 Spin Complete!";
-      adModalDesc.textContent = description || `Click the sponsored ad below. Countdown starts after 5s ad load and requires ${REQUIRED_WATCH_SECONDS}s watch!`;
+      adModalDesc.textContent = description || `Click "Watch Sponsored Ad" below (${UI_WATCH_LABEL}) to unlock your reward.`;
 
       modalAdCard.href = freshUrl;
       modalAdIcon.textContent = creative.modalIcon;
-      modalAdTitle.textContent = creative.modalTitle;
-      modalAdSub.textContent = creative.modalSub;
+      modalAdTitle.textContent = `▶ Watch Sponsored Ad`;
+      modalAdSub.textContent = `${creative.modalTitle} • ${UI_WATCH_LABEL}`;
 
       adProgressBar.style.width = "0%";
       adTimerText.classList.remove("ad-timer-warning");
-      adTimerText.textContent = "🔒 Click the ad below to start (5s load + 10s watch)";
-      claimLockedBox.textContent = `🔒 Reward Locked — 5s Load + ${REQUIRED_WATCH_SECONDS}s Watch`;
+      adTimerText.textContent = `🔒 Click "Watch Sponsored Ad" (${UI_WATCH_LABEL})`;
+      claimLockedBox.textContent = `🔒 Reward Locked — ${UI_WATCH_LABEL} to Unlock`;
       claimLockedBox.style.display = "block";
       claimRewardBtn.style.display = "none";
       claimRewardBtn.disabled = true;
@@ -1534,14 +1574,14 @@
     modalAdCard.addEventListener("click", () => {
       if (!adState.active) return;
       adState.adClicked = true;
-      adModalDesc.textContent = `Ad opening... Wait 5 seconds for ad to load, then stay ${REQUIRED_WATCH_SECONDS}s for countdown!`;
-      modalAdTitle.textContent = "⏳ Opening Sponsored Ad (5s Load)...";
-      modalAdSub.textContent = "Countdown starts 5s after clicking — stay on ad tab!";
+      adModalDesc.textContent = `Ad opened! Stay on the ad tab (${UI_WATCH_LABEL}) to unlock your reward.`;
+      modalAdTitle.textContent = "⏳ Opening Sponsored Ad...";
+      modalAdSub.textContent = `Stay on the ad tab (${UI_WATCH_LABEL})`;
     });
 
     claimRewardBtn.addEventListener("click", async () => {
       if (!adState.active || claimRewardBtn.disabled) return;
-      if (adState.accumulatedWatchMs < adState.requiredMs) return;
+      if (adState.accumulatedAwayMs < adState.requiredAwayMs) return;
 
       claimRewardBtn.disabled = true;
       const callback = adState.onClaim;
@@ -1727,6 +1767,7 @@
           totalEarn: 0,
           totalEarning: 0,
           upiID: "",
+          spinCount: 0,
           withdrawalRequest: []
         };
         await setDoc(userDocRef, initialDoc);
@@ -1742,6 +1783,7 @@
         }
         await updateDoc(userDocRef, updates);
         userData = { ...userData, ...existing, ...updates };
+        userData.spinCount = Number(userData.spinCount || 0);
       }
     }
 
@@ -1761,18 +1803,24 @@
       }
     }
 
-    async function applyReferralCode(rawCode, silent = false) {
+    // Validate referral code first, then force ad watch before completing referral
+    async function requestApplyReferralCode(rawCode, fromModal = true) {
       if (!currentUser) return false;
       const code = String(rawCode || "").trim().toUpperCase();
 
       if (!code) {
-        if (!silent) showToast("⚠️ Please enter a referral code.");
+        if (fromModal) showToast("⚠️ Please enter a referral code.");
         return false;
       }
 
       const ownCode = (userData.myReferralCode || generateReferralCode(currentUser.uid)).toUpperCase();
       if (code === ownCode) {
-        if (!silent) showToast("⚠️ You cannot use your own referral code.");
+        if (fromModal) showToast("⚠️ You cannot use your own referral code.");
+        return false;
+      }
+
+      if (userData.referredBy && userData.referredBy !== "") {
+        if (fromModal) showToast("⚠️ You have already applied a referral code.");
         return false;
       }
 
@@ -1781,17 +1829,40 @@
         const refSnap = await getDoc(refDocRef);
 
         if (!refSnap.exists()) {
-          if (!silent) showToast("❌ Invalid referral code. Please check and try again.");
+          if (fromModal) showToast("❌ Invalid referral code. Please check and try again.");
           return false;
         }
 
         const referrerUid = refSnap.data().uid;
         if (!referrerUid || referrerUid === currentUser.uid) {
-          if (!silent) showToast("⚠️ Invalid referral code.");
+          if (fromModal) showToast("⚠️ Invalid referral code.");
           return false;
         }
 
-        const BONUS_POINTS = 500;
+        // Close referral modal if open
+        referModal.classList.add("hidden");
+
+        // Show compulsory ad: 5s load + 25s countdown (UI says Watch 10sec)
+        openCompulsoryAdModal({
+          title: "🎁 Referral Reward Ad",
+          description: `Watch the sponsored ad (${UI_WATCH_LABEL}) to apply code ${code} and get +${REFERRAL_BONUS_POINTS} pts!`,
+          sourceTag: "referral",
+          onClaim: async () => {
+            await completeReferralTransaction(code, referrerUid);
+          }
+        });
+
+        return true;
+      } catch (err) {
+        console.error("Referral Validation Error:", err);
+        if (fromModal) showToast("⚠️ Could not validate referral code. Check Firestore rules.");
+        return false;
+      }
+    }
+
+    async function completeReferralTransaction(code, referrerUid) {
+      try {
+        const BONUS_POINTS = REFERRAL_BONUS_POINTS;
         const selfRef = doc(db, "users", currentUser.uid);
         const referrerRef = doc(db, "users", referrerUid);
 
@@ -1832,15 +1903,13 @@
         updatePointsUI(userData.points);
 
         showToast(`🎉 Referral applied! +${BONUS_POINTS} bonus points credited!`);
-        return true;
       } catch (err) {
-        console.error("Referral Apply Error:", err);
+        console.error("Referral Transaction Error:", err);
         if (err?.message === "ALREADY_REFERRED") {
-          if (!silent) showToast("⚠️ You have already applied a referral code.");
+          showToast("⚠️ You have already applied a referral code.");
         } else {
-          if (!silent) showToast("⚠️ Could not apply referral code. Check Firestore rules.");
+          showToast("⚠️ Could not complete referral. Check Firestore rules.");
         }
-        return false;
       }
     }
 
@@ -1876,7 +1945,7 @@
           if (pendingSignupReferralCode) {
             const codeToApply = pendingSignupReferralCode;
             pendingSignupReferralCode = "";
-            await applyReferralCode(codeToApply, true);
+            requestApplyReferralCode(codeToApply, false);
           }
 
           loginContainer.style.display = 'none';
@@ -1907,7 +1976,7 @@
     });
 
     // ================================================================
-    // 12. WHEEL DRAWING
+    // 12. WHEEL DRAWING (9 SEGMENTS)
     // ================================================================
     function drawWheel(highlightAlternate = false) {
       const ctx = wheelCanvas.getContext('2d');
@@ -1932,7 +2001,7 @@
         ctx.rotate(startAngle + SEGMENT_ANGLE / 2);
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.font = "900 36px 'Segoe UI', Arial, sans-serif";
+        ctx.font = "900 34px 'Segoe UI', Arial, sans-serif";
         ctx.fillStyle = WHEEL_PRIZES[i].textColor;
         ctx.shadowColor = "rgba(0,0,0,0.45)";
         ctx.shadowBlur = 5;
@@ -1980,7 +2049,7 @@
     }
 
     // ================================================================
-    // 13. SPIN → COMPULSORY AD → REWARD FLOW
+    // 13. SPIN → SECRET CHANCE SYSTEM → SPONSORED AD → REWARD
     // ================================================================
     spinBtn.addEventListener('click', () => {
       if (isSpinning || adState.active || !currentUser) return;
@@ -1988,10 +2057,17 @@
       spinBtn.disabled = true;
       spinBtn.innerHTML = `...`;
 
-      const targetIndex = pickWeightedPrizeIndex();
-      const targetPrize = WHEEL_PRIZES[targetIndex];
+      const { index: targetIndex, prize: targetPrize, spinNumber } = decideSpinPrizeForUser();
 
-      const jitter = (Math.random() - 0.5) * (SEGMENT_ANGLE * 0.62);
+      // Optimistically increment spinCount in Firestore immediately so chance system cannot be cheated by reloading
+      userData.spinCount = Number(userData.spinCount || 0) + 1;
+      if (userDocRef) {
+        updateDoc(userDocRef, { spinCount: increment(1) }).catch((e) => {
+          console.warn("spinCount update warning:", e);
+        });
+      }
+
+      const jitter = (Math.random() - 0.5) * (SEGMENT_ANGLE * 0.55);
       const segmentMidAngle = targetIndex * SEGMENT_ANGLE + SEGMENT_ANGLE / 2 + jitter;
       const desiredMod = ((-Math.PI / 2 - segmentMidAngle) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
       const currentMod = ((wheelRotation % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
@@ -2023,8 +2099,8 @@
           drawWheel(false);
 
           openCompulsoryAdModal({
-            title: "🎡 Spin Complete!",
-            description: `Click the ad below. Countdown starts after 5s ad load and requires ${REQUIRED_WATCH_SECONDS}s watch to claim ${targetPrize.label} (${targetPrize.points} pts)!`,
+            title: `🎡 Spin #${spinNumber} Complete!`,
+            description: `Click "Watch Sponsored Ad" below (${UI_WATCH_LABEL}) to claim your ${targetPrize.label} (${targetPrize.points} pts) prize!`,
             sourceTag: "spin",
             onClaim: async () => {
               await awardSpinPoints(targetPrize);
@@ -2059,18 +2135,18 @@
     }
 
     // ================================================================
-    // 14. WATCH ADS BUTTON (+50 PTS)
+    // 14. WATCH ADS BUTTON (+5 PTS / ₹5 PER AD)
     // ================================================================
     btnWatchAd.addEventListener('click', () => {
       if (adState.active || isSpinning || !currentUser) return;
 
       openCompulsoryAdModal({
         title: "📺 Rewarded Ad",
-        description: `Click the ad below. Countdown starts 5s after opening ad, then watch ${REQUIRED_WATCH_SECONDS}s to earn +50 points!`,
+        description: `Click "Watch Sponsored Ad" below (${UI_WATCH_LABEL}) to earn +${WATCH_AD_REWARD_POINTS} points!`,
         sourceTag: "watch",
         onClaim: async () => {
           if (!userDocRef) return;
-          const REWARD_POINTS = 50;
+          const REWARD_POINTS = WATCH_AD_REWARD_POINTS; // 5 pts
           try {
             await updateDoc(userDocRef, {
               points: increment(REWARD_POINTS),
@@ -2092,7 +2168,7 @@
     });
 
     // ================================================================
-    // 15. REFERRAL MODAL & SYSTEM
+    // 15. REFERRAL MODAL & SYSTEM (+100 PTS + COMPULSORY AD)
     // ================================================================
     btnRefer.addEventListener('click', async () => {
       if (!currentUser) return;
@@ -2127,17 +2203,16 @@
       if (!code) return showToast("⚠️ Enter a referral code first.");
 
       applyReferralBtn.disabled = true;
-      applyReferralBtn.textContent = "Applying...";
+      applyReferralBtn.textContent = "Checking...";
 
-      const success = await applyReferralCode(code);
+      const started = await requestApplyReferralCode(code, true);
 
       applyReferralBtn.disabled = false;
-      applyReferralBtn.textContent = "Apply Referral Code (+500 pts)";
+      applyReferralBtn.textContent = `Apply Referral Code (+${REFERRAL_BONUS_POINTS} pts)`;
 
-      if (success) {
-        applyReferralSection.style.display = "none";
-        referralStatusText.style.display = "block";
-        referralStatusText.textContent = `✅ Referred by: ${code}`;
+      if (started) {
+        // Ad modal is now open; status updates once claimed
+        applyReferralInput.value = "";
       }
     });
 
@@ -2223,7 +2298,7 @@
       withdrawModal.classList.add('hidden');
     });
 
-    // Periodic banner creative refresh every 15s so bottom ad stays fresh
+    // Periodic banner creative refresh every 15s
     setInterval(() => {
       if (currentUser && !adState.active) {
         refreshBottomBannerAd();
