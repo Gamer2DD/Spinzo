@@ -769,6 +769,61 @@
       margin: 14px 0;
     }
 
+    /* Withdrawal Method & Tier Selectors */
+    .method-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tier-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .select-chip {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 10px 6px;
+      color: var(--text-light);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+
+    .select-chip.active {
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.25), rgba(168, 85, 247, 0.35));
+      border-color: var(--gold);
+      color: var(--gold);
+      box-shadow: 0 0 12px rgba(255, 215, 0, 0.25);
+    }
+
+    .select-chip .chip-sub {
+      display: block;
+      font-size: 0.62rem;
+      font-weight: 600;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    .select-chip.active .chip-sub {
+      color: var(--white);
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      font-weight: 700;
+      text-align: left;
+      margin: 0 0 6px 4px;
+    }
+
     /* ========== TOAST & LOADER ========== */
     .toast-container {
       position: fixed;
@@ -966,7 +1021,7 @@
       <div class="action-card" id="btnWithdraw">
         <span class="icon">💸</span>
         <span class="label">Withdraw</span>
-        <span class="sub-label">Min 1000</span>
+        <span class="sub-label">Min 950</span>
       </div>
     </div>
 
@@ -1062,12 +1117,30 @@
     </div>
   </div>
 
-  <!-- ===== WITHDRAW MODAL ===== -->
+  <!-- ===== UPDATED WITHDRAW MODAL ===== -->
   <div class="modal-overlay hidden" id="withdrawModal">
     <div class="modal-box">
-      <h3>💸 Withdraw Points</h3>
-      <p>Enter your UPI ID. Minimum withdrawal is <strong>1000 points</strong> (₹1 = 1 point).</p>
-      <input type="text" class="modal-input" id="upiInput" placeholder="yourname@upi">
+      <h3>💸 Withdraw / Redeem</h3>
+      <p>Choose payment method and package below.</p>
+
+      <div class="section-label">1. Select Payment Method</div>
+      <div class="method-selector" id="withdrawMethodSelector">
+        <div class="select-chip active" data-method="phonepe">PhonePe<span class="chip-sub">UPI</span></div>
+        <div class="select-chip" data-method="bhim">BHIM UPI<span class="chip-sub">UPI</span></div>
+        <div class="select-chip" data-method="redeem">GPay Code<span class="chip-sub">Redeem</span></div>
+      </div>
+
+      <div class="section-label">2. Select Package</div>
+      <div class="tier-selector" id="withdrawTierSelector"></div>
+
+      <div id="withdrawUpiGroup">
+        <input type="text" class="modal-input" id="upiInput" placeholder="Enter PhonePe / BHIM UPI ID" style="margin-top:10px;">
+      </div>
+
+      <div id="withdrawContactGroup" style="display:none;">
+        <input type="text" class="modal-input" id="redeemContactInput" placeholder="Email or Phone for GPay Redeem Code" style="margin-top:10px;">
+      </div>
+
       <button type="button" class="modal-btn modal-btn-gold" id="submitWithdrawBtn">Request Withdrawal</button>
       <button type="button" class="modal-btn modal-btn-close" id="closeWithdrawModalBtn">Cancel</button>
     </div>
@@ -1153,18 +1226,44 @@
       }
     ];
 
-    // Actual ad requirement: 5s load + 25s countdown = 30s total away
-    // UI text always says "Watch 10sec" as requested
     const AD_LOAD_DELAY_MS = 5000;
     const REQUIRED_COUNTDOWN_MS = 25000;
     const TOTAL_REQUIRED_AWAY_MS = AD_LOAD_DELAY_MS + REQUIRED_COUNTDOWN_MS;
     const UI_WATCH_LABEL = "Watch 10sec";
 
-    // Referral bonus changed from 500 -> 100
     const REFERRAL_BONUS_POINTS = 100;
-
-    // Watch Ad reward changed from 50 -> 5
     const WATCH_AD_REWARD_POINTS = 5;
+
+    // Withdrawal configuration
+    const WITHDRAW_METHODS = {
+      phonepe: {
+        label: "PhonePe",
+        type: "upi",
+        tiers: [
+          { pts: 1050, inr: 10 },
+          { pts: 2050, inr: 20 }
+        ]
+      },
+      bhim: {
+        label: "BHIM UPI",
+        type: "upi",
+        tiers: [
+          { pts: 1050, inr: 10 },
+          { pts: 2050, inr: 20 }
+        ]
+      },
+      redeem: {
+        label: "Google Pay Redeem Code",
+        type: "redeem",
+        tiers: [
+          { pts: 950, inr: 10 },
+          { pts: 1950, inr: 20 }
+        ]
+      }
+    };
+
+    let selectedWithdrawMethod = "phonepe";
+    let selectedWithdrawTier = 1050;
 
     let creativeIndex = 0;
     let linkIndex = 0;
@@ -1250,7 +1349,12 @@
 
     // Withdraw Modal
     const withdrawModal = document.getElementById('withdrawModal');
+    const withdrawMethodSelector = document.getElementById('withdrawMethodSelector');
+    const withdrawTierSelector = document.getElementById('withdrawTierSelector');
+    const withdrawUpiGroup = document.getElementById('withdrawUpiGroup');
+    const withdrawContactGroup = document.getElementById('withdrawContactGroup');
     const upiInput = document.getElementById('upiInput');
+    const redeemContactInput = document.getElementById('redeemContactInput');
     const submitWithdrawBtn = document.getElementById('submitWithdrawBtn');
     const closeWithdrawModalBtn = document.getElementById('closeWithdrawModalBtn');
 
@@ -1284,7 +1388,6 @@
     let isSignUpMode = false;
     let pendingSignupReferralCode = "";
 
-    // Strict Stay-on-Ad State (5s load + 25s countdown = 30s away; UI says Watch 10sec)
     const adState = {
       active: false,
       adClicked: false,
@@ -1300,7 +1403,6 @@
     // ================================================================
     // 4. WHEEL CONFIGURATION & SECRET CHANCE SYSTEM
     // ================================================================
-    // 9 segments: ₹1, ₹2, ₹3, ₹100, ₹50, ₹20, ₹1, ₹2, ₹3
     const WHEEL_PRIZES = [
       { label: "₹1",   points: 1,   color: "#14b8a6", textColor: "#ffffff", segType: 1   },
       { label: "₹2",   points: 2,   color: "#f59e0b", textColor: "#1a042e", segType: 2   },
@@ -1313,7 +1415,7 @@
       { label: "₹3",   points: 3,   color: "#06b6d4", textColor: "#ffffff", segType: 3   }
     ];
 
-    const NUM_SEGMENTS = WHEEL_PRIZES.length; // 9
+    const NUM_SEGMENTS = WHEEL_PRIZES.length;
     const SEGMENT_ANGLE = (2 * Math.PI) / NUM_SEGMENTS;
 
     const CANVAS_SIZE = 640;
@@ -1322,14 +1424,6 @@
     const RADIUS = 292;
     const INNER_RADIUS = 88;
 
-    /**
-     * SECRET CHANCE SYSTEM:
-     * spinNumber = (spinCount || 0) + 1
-     * - Spin #2 and Spin #3 -> ₹100 (only two times ever)
-     * - Spin #4 -> ₹50
-     * - Spin #10 -> ₹20
-     * - All other spins (1, 5-9, 11+) -> ONLY ₹1, ₹2, or ₹3 (never 100/50/20 again)
-     */
     function decideSpinPrizeForUser() {
       const prevSpins = Number(userData.spinCount || 0);
       const spinNumber = prevSpins + 1;
@@ -1337,18 +1431,16 @@
       let targetValue = 1;
 
       if (spinNumber === 2 || spinNumber === 3) {
-        targetValue = 100; // Only two times, after 2 spins
+        targetValue = 100;
       } else if (spinNumber === 4) {
-        targetValue = 50;  // After 4 spins
+        targetValue = 50;
       } else if (spinNumber === 10) {
-        targetValue = 20;  // After 10 spins
+        targetValue = 20;
       } else {
-        // Common chance pool: only 1rs, 2rs, 3rs
         const commonPool = [1, 2, 3, 2, 1, 3, 2];
         targetValue = commonPool[Math.floor(Math.random() * commonPool.length)];
       }
 
-      // Find matching segment index on wheel
       const matchingIndexes = [];
       for (let i = 0; i < NUM_SEGMENTS; i++) {
         if (WHEEL_PRIZES[i].points === targetValue) {
@@ -1429,7 +1521,7 @@
     });
 
     // ================================================================
-    // 7. STRICT HIDDEN-TAB WATCH CLOCK (5s LOAD + 25s COUNTDOWN, UI SAYS 10sec)
+    // 7. STRICT HIDDEN-TAB WATCH CLOCK
     // ================================================================
     function beginHiddenWatchClock() {
       if (!adState.active || !adState.adClicked) return;
@@ -1450,7 +1542,6 @@
       adState.currentlyWatching = false;
       adState.lastAwayMs = elapsed;
 
-      // Add total away time; verification inside update checks 5s load + 25s countdown
       adState.accumulatedAwayMs += elapsed;
 
       const c = getNextCreative();
@@ -1487,7 +1578,6 @@
 
     function updateAdModalProgressUI() {
       const awayMs = adState.accumulatedAwayMs;
-      // 5s load delay must pass first, then 25s countdown accumulates
       const countdownDoneMs = Math.max(0, awayMs - AD_LOAD_DELAY_MS);
       const countdownPercent = Math.min((countdownDoneMs / REQUIRED_COUNTDOWN_MS) * 100, 100);
       const remainingCountdownSec = Math.max(0, Math.ceil((REQUIRED_COUNTDOWN_MS - countdownDoneMs) / 1000));
@@ -1803,7 +1893,6 @@
       }
     }
 
-    // Validate referral code first, then force ad watch before completing referral
     async function requestApplyReferralCode(rawCode, fromModal = true) {
       if (!currentUser) return false;
       const code = String(rawCode || "").trim().toUpperCase();
@@ -1839,10 +1928,8 @@
           return false;
         }
 
-        // Close referral modal if open
         referModal.classList.add("hidden");
 
-        // Show compulsory ad: 5s load + 25s countdown (UI says Watch 10sec)
         openCompulsoryAdModal({
           title: "🎁 Referral Reward Ad",
           description: `Watch the sponsored ad (${UI_WATCH_LABEL}) to apply code ${code} and get +${REFERRAL_BONUS_POINTS} pts!`,
@@ -1976,7 +2063,7 @@
     });
 
     // ================================================================
-    // 12. WHEEL DRAWING (9 SEGMENTS)
+    // 12. WHEEL DRAWING
     // ================================================================
     function drawWheel(highlightAlternate = false) {
       const ctx = wheelCanvas.getContext('2d');
@@ -2059,7 +2146,6 @@
 
       const { index: targetIndex, prize: targetPrize, spinNumber } = decideSpinPrizeForUser();
 
-      // Optimistically increment spinCount in Firestore immediately so chance system cannot be cheated by reloading
       userData.spinCount = Number(userData.spinCount || 0) + 1;
       if (userDocRef) {
         updateDoc(userDocRef, { spinCount: increment(1) }).catch((e) => {
@@ -2135,7 +2221,7 @@
     }
 
     // ================================================================
-    // 14. WATCH ADS BUTTON (+5 PTS / ₹5 PER AD)
+    // 14. WATCH ADS BUTTON (+5 PTS)
     // ================================================================
     btnWatchAd.addEventListener('click', () => {
       if (adState.active || isSpinning || !currentUser) return;
@@ -2146,7 +2232,7 @@
         sourceTag: "watch",
         onClaim: async () => {
           if (!userDocRef) return;
-          const REWARD_POINTS = WATCH_AD_REWARD_POINTS; // 5 pts
+          const REWARD_POINTS = WATCH_AD_REWARD_POINTS;
           try {
             await updateDoc(userDocRef, {
               points: increment(REWARD_POINTS),
@@ -2168,7 +2254,7 @@
     });
 
     // ================================================================
-    // 15. REFERRAL MODAL & SYSTEM (+100 PTS + COMPULSORY AD)
+    // 15. REFERRAL MODAL & SYSTEM
     // ================================================================
     btnRefer.addEventListener('click', async () => {
       if (!currentUser) return;
@@ -2211,7 +2297,6 @@
       applyReferralBtn.textContent = `Apply Referral Code (+${REFERRAL_BONUS_POINTS} pts)`;
 
       if (started) {
-        // Ad modal is now open; status updates once claimed
         applyReferralInput.value = "";
       }
     });
@@ -2221,28 +2306,110 @@
     });
 
     // ================================================================
-    // 16. WITHDRAWAL SYSTEM (ATOMIC TRANSACTION)
+    // 16. UPDATED WITHDRAWAL SYSTEM (PHONEPE, BHIM UPI, GPAY REDEEM CODE)
     // ================================================================
+    function renderWithdrawModal() {
+      const methodCfg = WITHDRAW_METHODS[selectedWithdrawMethod];
+
+      // Highlight active method
+      withdrawMethodSelector.querySelectorAll('.select-chip').forEach((chip) => {
+        chip.classList.toggle('active', chip.dataset.method === selectedWithdrawMethod);
+      });
+
+      // Ensure selectedWithdrawTier belongs to current method
+      const validTier = methodCfg.tiers.find(t => t.pts === selectedWithdrawTier);
+      if (!validTier) {
+        selectedWithdrawTier = methodCfg.tiers[0].pts;
+      }
+
+      // Toggle input visibility
+      if (methodCfg.type === "upi") {
+        withdrawUpiGroup.style.display = "block";
+        withdrawContactGroup.style.display = "none";
+        if (!upiInput.value) upiInput.value = userData.upiID || "";
+      } else {
+        withdrawUpiGroup.style.display = "none";
+        withdrawContactGroup.style.display = "block";
+        if (!redeemContactInput.value) redeemContactInput.value = userData.email || "";
+      }
+
+      // Render tier options
+      withdrawTierSelector.innerHTML = "";
+      const currentPts = Number(userData.points || 0);
+      methodCfg.tiers.forEach((tier) => {
+        const chip = document.createElement('div');
+        const canAfford = currentPts >= tier.pts;
+        chip.className = "select-chip" + (selectedWithdrawTier === tier.pts ? " active" : "");
+        if (!canAfford) chip.style.opacity = "0.55";
+
+        const subLabel = methodCfg.type === "redeem" ? `₹${tier.inr} Code` : `₹${tier.inr}`;
+        chip.innerHTML = `${tier.pts} pts<span class="chip-sub">${subLabel}</span>`;
+
+        chip.addEventListener('click', () => {
+          if (!canAfford) {
+            showToast(`⚠️ Need ${tier.pts} points for ${subLabel}. You have ${currentPts}.`);
+            return;
+          }
+          selectedWithdrawTier = tier.pts;
+          renderWithdrawModal();
+        });
+
+        withdrawTierSelector.appendChild(chip);
+      });
+    }
+
+    // Method selector clicks
+    withdrawMethodSelector.querySelectorAll('.select-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        selectedWithdrawMethod = chip.dataset.method;
+        selectedWithdrawTier = WITHDRAW_METHODS[selectedWithdrawMethod].tiers[0].pts;
+        renderWithdrawModal();
+      });
+    });
+
     btnWithdraw.addEventListener('click', () => {
       if (!currentUser) return;
-      const pts = userData.points || 0;
-      if (pts < 1000) {
-        return showToast(`⚠️ Minimum 1000 points required. You have ${pts}.`);
+      const pts = Number(userData.points || 0);
+      if (pts < 950) {
+        return showToast(`⚠️ Minimum 950 points required for Redeem Code (1050 for UPI). You have ${pts}.`);
       }
-      upiInput.value = userData.upiID || '';
+
+      // Pick first affordable tier for current method, or fallback to redeem 950
+      const methodCfg = WITHDRAW_METHODS[selectedWithdrawMethod];
+      const affordable = methodCfg.tiers.find(t => pts >= t.pts);
+      if (affordable) {
+        selectedWithdrawTier = affordable.pts;
+      } else {
+        selectedWithdrawMethod = "redeem";
+        selectedWithdrawTier = 950;
+      }
+
+      renderWithdrawModal();
       withdrawModal.classList.remove('hidden');
     });
 
     submitWithdrawBtn.addEventListener('click', async () => {
       if (!userDocRef || !currentUser) return;
-      const upi = upiInput.value.trim();
-      if (!upi) return showToast("⚠️ Please enter your UPI ID.");
+
+      const methodCfg = WITHDRAW_METHODS[selectedWithdrawMethod];
+      const tier = methodCfg.tiers.find(t => t.pts === selectedWithdrawTier);
+      if (!tier) return showToast("⚠️ Please select a valid package.");
+
+      let upi = "";
+      let redeemContact = "";
+
+      if (methodCfg.type === "upi") {
+        upi = upiInput.value.trim();
+        if (!upi) return showToast(`⚠️ Please enter your ${methodCfg.label} UPI ID.`);
+      } else {
+        redeemContact = redeemContactInput.value.trim();
+        if (!redeemContact) return showToast("⚠️ Enter Email or Phone number for GPay Redeem Code.");
+      }
 
       submitWithdrawBtn.disabled = true;
       submitWithdrawBtn.textContent = "Processing...";
 
       try {
-        let amountToWithdraw = 0;
         const selfRef = doc(db, "users", currentUser.uid);
 
         await runTransaction(db, async (transaction) => {
@@ -2250,41 +2417,61 @@
           if (!snap.exists()) throw new Error("User doc missing");
           const data = snap.data();
           const pts = Number(data.points || 0);
-          if (pts < 1000) throw new Error("INSUFFICIENT_POINTS");
+          if (pts < tier.pts) throw new Error("INSUFFICIENT_POINTS");
 
-          amountToWithdraw = pts;
+          const newPts = pts - tier.pts;
           const existingRequests = Array.isArray(data.withdrawalRequest) ? [...data.withdrawalRequest] : [];
-          existingRequests.push({ withdrawalRequest: String(amountToWithdraw) });
-
-          transaction.update(selfRef, {
-            points: 0,
-            upiID: upi,
-            withdrawalRequest: existingRequests
+          existingRequests.push({
+            withdrawalRequest: String(tier.inr),
+            points: tier.pts,
+            method: selectedWithdrawMethod
           });
+
+          const updates = {
+            points: newPts,
+            withdrawalRequest: existingRequests
+          };
+          if (methodCfg.type === "upi") updates.upiID = upi;
+          if (methodCfg.type === "redeem") updates.email = redeemContact;
+
+          transaction.update(selfRef, updates);
         });
 
+        // Add record to withdrawalRequests collection
         await addDoc(collection(db, "withdrawalRequests"), {
-          amount: amountToWithdraw,
+          amount: tier.inr,
+          points: tier.pts,
           status: "pending",
+          method: selectedWithdrawMethod,
+          methodLabel: methodCfg.label,
           upi: upi,
           upiID: upi,
+          redeemContact: redeemContact,
           uid: currentUser.uid,
           requestedAt: serverTimestamp()
         });
 
-        userData.points = 0;
-        userData.upiID = upi;
+        // Update local state
+        userData.points = Number(userData.points || 0) - tier.pts;
+        if (methodCfg.type === "upi") userData.upiID = upi;
+        if (methodCfg.type === "redeem") userData.email = redeemContact;
         if (!Array.isArray(userData.withdrawalRequest)) userData.withdrawalRequest = [];
-        userData.withdrawalRequest.push({ withdrawalRequest: String(amountToWithdraw) });
-        updatePointsUI(0);
+        userData.withdrawalRequest.push({
+          withdrawalRequest: String(tier.inr),
+          points: tier.pts,
+          method: selectedWithdrawMethod
+        });
 
-        showToast(`✅ Withdrawal of ₹${amountToWithdraw} requested!`);
+        updatePointsUI(userData.points);
+
+        showToast(`✅ ₹${tier.inr} ${methodCfg.label} request submitted!`);
         withdrawModal.classList.add("hidden");
         upiInput.value = '';
+        redeemContactInput.value = '';
       } catch (err) {
         console.error("Withdrawal Error:", err);
         if (err?.message === "INSUFFICIENT_POINTS") {
-          showToast("⚠️ Minimum withdrawal is 1000 points.");
+          showToast("⚠️ Insufficient points for this package.");
         } else {
           showToast("⚠️ Withdrawal failed. Check Firestore rules.");
         }
