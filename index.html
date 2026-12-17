@@ -449,7 +449,7 @@
     }
     .support-contacts{
       display:grid;
-      grid-template-columns:1fr 1fr;
+      grid-template-columns:1fr;
       gap:8px;
       margin-bottom:12px;
     }
@@ -1155,8 +1155,7 @@
       <details class="faq-item"><summary>Referral code not working?</summary><p>Codes work once per account and can't be your own. Check for typos.</p></details>
 
       <div class="support-contacts">
-        <a class="modal-btn modal-btn-gold" id="supportMailBtn" href="#">✉️ Email</a>
-        <a class="modal-btn modal-btn-gold" id="supportWaBtn" href="#" target="_blank" rel="noopener noreferrer">🟢 WhatsApp</a>
+        <a class="modal-btn modal-btn-gold" id="supportMailBtn" href="#">✉️ Email Support</a>
       </div>
 
       <input type="text" class="modal-input" id="supportSubject" placeholder="Subject" maxlength="100" style="letter-spacing:0;text-align:left">
@@ -1211,7 +1210,6 @@
       { bannerIcon: "🎁", bannerHeadline: "Daily Bonus & Special Partner Offer", bannerSub: "👆 Tap to watch sponsored partner bonus", modalIcon: "🎁", modalTitle: "Special Partner Bonus Offer", modalSub: "Tap to explore today's sponsored offer" }
     ];
 
-    // Honest timing: 5s load + 5s countdown = 10s total
     const AD_LOAD_DELAY_MS = 5000;
     const REQUIRED_COUNTDOWN_MS = 5000;
     const TOTAL_REQUIRED_AWAY_MS = AD_LOAD_DELAY_MS + REQUIRED_COUNTDOWN_MS;
@@ -1220,8 +1218,7 @@
     const REFERRAL_BONUS_POINTS = 100;
     const WATCH_AD_REWARD_POINTS = 5;
 
-    const SUPPORT_EMAIL = "support@yourdomain.com";   // ← change
-    const SUPPORT_WHATSAPP = "919999999999";          // ← change (country code, no +)
+    const SUPPORT_EMAIL = "ffgamerdd3@gmail.com";
 
     const WITHDRAW_METHODS = {
       phonepe: { label: "PhonePe", type: "upi", tiers: [{ pts: 1050, inr: 10 }, { pts: 2050, inr: 20 }] },
@@ -1368,7 +1365,7 @@
     };
 
     // ================================================================
-    // 4. WHEEL CONFIGURATION (HONEST POINTS + DISCLOSED WEIGHTED ODDS)
+    // 4. WHEEL CONFIGURATION (HONEST POINTS + WEIGHTED ODDS)
     // ================================================================
     const WHEEL_PRIZES = [
       { label: "1 pt",   points: 1,   color: "#14b8a6", textColor: "#ffffff" },
@@ -1382,7 +1379,6 @@
       { label: "3 pts",  points: 3,   color: "#06b6d4", textColor: "#ffffff" }
     ];
 
-    // % chance per prize value (sums to 100)
     const PRIZE_WEIGHTS = { 1: 30, 2: 30, 3: 25, 20: 10, 50: 4, 100: 1 };
 
     const NUM_SEGMENTS = WHEEL_PRIZES.length;
@@ -1564,7 +1560,7 @@
     }
 
     // ================================================================
-    // 8. COMPULSORY REWARDED AD MODAL
+    // 8. REWARDED AD MODAL
     // ================================================================
     function openCompulsoryAdModal({ title, description, onClaim, sourceTag }) {
       if (adState.active) return;
@@ -2454,7 +2450,6 @@
     const supportMessage = document.getElementById('supportMessage');
     const submitSupportBtn = document.getElementById('submitSupportBtn');
     const supportMailBtn = document.getElementById('supportMailBtn');
-    const supportWaBtn = document.getElementById('supportWaBtn');
     const closeSupportBtn = document.getElementById('closeSupportBtn');
     let lastTicketAt = 0;
 
@@ -2462,8 +2457,6 @@
       if (!currentUser) return;
       supportMailBtn.href =
         `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent("Spinzo support")}&body=${encodeURIComponent("User ID: " + currentUser.uid + "\n\n")}`;
-      supportWaBtn.href =
-        `https://wa.me/${SUPPORT_WHATSAPP}?text=${encodeURIComponent("Hi Spinzo support, my user ID is " + currentUser.uid)}`;
       supportModal.classList.remove('hidden');
     });
 
@@ -2500,7 +2493,7 @@
         showToast("✅ Message sent! We'll get back to you soon.");
       } catch (err) {
         console.error("Support ticket error:", err);
-        showToast("⚠️ Could not send. Please use Email or WhatsApp.");
+        showToast("⚠️ Could not send. Please use Email Support.");
       } finally {
         submitSupportBtn.disabled = false;
         submitSupportBtn.textContent = "Send Message";
