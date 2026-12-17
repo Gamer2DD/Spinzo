@@ -453,6 +453,22 @@
       gap:8px;
       margin-bottom:12px;
     }
+    .promo-banner{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      background:linear-gradient(135deg,rgba(255,0,0,.2),rgba(255,215,0,.15));
+      border:1px solid rgba(255,215,0,.5);
+      border-radius:14px;
+      padding:12px;
+      margin-bottom:12px;
+      text-align:left;
+    }
+    .promo-banner .icon{font-size:1.8rem;flex-shrink:0;}
+    .promo-banner .text{flex:1;min-width:0;}
+    .promo-banner .title{font-size:.85rem;font-weight:800;color:var(--gold);margin-bottom:2px;}
+    .promo-banner .desc{font-size:.7rem;color:var(--text-dim);}
+    .promo-banner a{color:var(--white);font-weight:700;font-size:.75rem;text-decoration:underline;}
 
     .bottom-ad-section { width: 100%; margin-top: 4px; }
 
@@ -1155,12 +1171,20 @@
       <details class="faq-item"><summary>Referral code not working?</summary><p>Codes work once per account and can't be your own. Check for typos.</p></details>
 
       <div class="support-contacts">
-        <a class="modal-btn modal-btn-gold" id="supportMailBtn" href="#">✉️ Email Support</a>
+        <a class="modal-btn modal-btn-gold" id="supportInstaBtn" href="https://insta.openinapp.co/wfl77" target="_blank" rel="noopener noreferrer">📷 Instagram Support</a>
       </div>
 
-      <input type="text" class="modal-input" id="supportSubject" placeholder="Subject" maxlength="100" style="letter-spacing:0;text-align:left">
       <textarea class="modal-textarea" id="supportMessage" placeholder="Describe your issue…" maxlength="1000"></textarea>
       <button type="button" class="modal-btn modal-btn-gold" id="submitSupportBtn">Send Message</button>
+
+      <div class="promo-banner">
+        <div class="icon">📺</div>
+        <div class="text">
+          <div class="title">Watch Our YouTube Channel!</div>
+          <div class="desc">Gaming, tips & exclusive videos. <a href="https://yt.openinapp.co/qylot" target="_blank" rel="noopener noreferrer">Subscribe Now →</a></div>
+        </div>
+      </div>
+
       <button type="button" class="modal-btn modal-btn-close" id="closeSupportBtn">Close</button>
     </div>
   </div>
@@ -2448,17 +2472,13 @@
     // ================================================================
     // 17. HELP & SUPPORT
     // ================================================================
-    const supportSubject = document.getElementById('supportSubject');
     const supportMessage = document.getElementById('supportMessage');
     const submitSupportBtn = document.getElementById('submitSupportBtn');
-    const supportMailBtn = document.getElementById('supportMailBtn');
     const closeSupportBtn = document.getElementById('closeSupportBtn');
     let lastTicketAt = 0;
 
     document.getElementById('btnSupport').addEventListener('click', () => {
       if (!currentUser) return;
-      supportMailBtn.href =
-        `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent("Spinzo support")}&body=${encodeURIComponent("User ID: " + currentUser.uid + "\n\n")}`;
       supportModal.classList.remove('hidden');
     });
 
@@ -2466,10 +2486,9 @@
 
     submitSupportBtn.addEventListener('click', async () => {
       if (!currentUser) return;
-      const subject = supportSubject.value.trim();
       const message = supportMessage.value.trim();
-      if (subject.length < 3 || message.length < 10) {
-        return showToast("⚠️ Please add a subject and a few details.");
+      if (message.length < 10) {
+        return showToast("⚠️ Please describe your issue in at least 10 characters.");
       }
       if (Date.now() - lastTicketAt < 60000) {
         return showToast("⚠️ Please wait a minute before sending another message.");
@@ -2482,20 +2501,19 @@
           uid: currentUser.uid,
           email: currentUser.email || "",
           name: userData.name || "",
-          subject,
+          subject: "Support Request",
           message,
           points: Number(userData.points || 0),
           status: "open",
           createdAt: serverTimestamp()
         });
         lastTicketAt = Date.now();
-        supportSubject.value = "";
         supportMessage.value = "";
         supportModal.classList.add("hidden");
         showToast("✅ Message sent! We'll get back to you soon.");
       } catch (err) {
         console.error("Support ticket error:", err);
-        showToast("⚠️ Could not send. Please use Email Support.");
+        showToast("⚠️ Could not send. Please try again or DM us on Instagram.");
       } finally {
         submitSupportBtn.disabled = false;
         submitSupportBtn.textContent = "Send Message";
