@@ -1013,7 +1013,7 @@
       <div class="action-card" id="btnRefer">
         <span class="icon">🎁</span>
         <span class="label">Refer & Earn</span>
-        <span class="sub-label">+100 pts</span>
+        <span class="sub-label">+25 pts</span>
       </div>
       <div class="action-card" id="btnWithdraw">
         <span class="icon">💸</span>
@@ -1095,7 +1095,7 @@
   <div class="modal-overlay hidden" id="referModal">
     <div class="modal-box">
       <h3>🎁 Refer & Earn</h3>
-      <p>Share your referral code with friends. You both get <strong>+100 points</strong>!</p>
+      <p>Share your referral code with friends. You both get <strong>+25 points</strong>!</p>
 
       <div class="referral-code-display" id="referralCodeDisplay">—</div>
       <button type="button" class="modal-btn modal-btn-gold" id="copyReferralBtn">Copy My Code</button>
@@ -1105,7 +1105,7 @@
       <div id="applyReferralSection">
         <p style="margin-bottom:8px;">Have a friend's referral code? Apply it below:</p>
         <input type="text" class="modal-input" id="applyReferralInput" placeholder="ENTER REFERRAL CODE" style="text-transform: uppercase;">
-        <button type="button" class="modal-btn modal-btn-gold" id="applyReferralBtn">Apply Referral Code (+100 pts)</button>
+        <button type="button" class="modal-btn modal-btn-gold" id="applyReferralBtn">Apply Referral Code (+25 pts)</button>
       </div>
       <p id="referralStatusText" style="display:none; color:var(--gold); font-weight:600; margin-top:8px;"></p>
 
@@ -1150,7 +1150,7 @@
 
       <details class="faq-item"><summary>How long do withdrawals take?</summary><p>Requests are reviewed manually, usually within 3–7 working days. Status is "pending" until paid.</p></details>
       <details class="faq-item"><summary>Why did my points drop after withdrawing?</summary><p>Points are deducted when you submit a request. If it's rejected, contact us with your request details.</p></details>
-      <details class="faq-item"><summary>What are the prize odds?</summary><p>1–3 pts are the most common. 20, 50 and 100 pts are rare. Every spin is random.</p></details>
+      <details class="faq-item"><summary>What are the prize odds?</summary><p>₹1–₹3 are the most common. ₹20, ₹50 and ₹100 are rare. Every spin is random.</p></details>
       <details class="faq-item"><summary>Ad didn't unlock my reward?</summary><p>Keep the ad tab open for the full time shown, then come back and tap Claim. If it still fails, message us.</p></details>
       <details class="faq-item"><summary>Referral code not working?</summary><p>Codes work once per account and can't be your own. Check for typos.</p></details>
 
@@ -1215,7 +1215,7 @@
     const TOTAL_REQUIRED_AWAY_MS = AD_LOAD_DELAY_MS + REQUIRED_COUNTDOWN_MS;
     const UI_WATCH_LABEL = `Watch ${TOTAL_REQUIRED_AWAY_MS / 1000}s`;
 
-    const REFERRAL_BONUS_POINTS = 100;
+    const REFERRAL_BONUS_POINTS = 25;
     const WATCH_AD_REWARD_POINTS = 5;
 
     const SUPPORT_EMAIL = "ffgamerdd3@gmail.com";
@@ -1365,18 +1365,18 @@
     };
 
     // ================================================================
-    // 4. WHEEL CONFIGURATION (HONEST POINTS + WEIGHTED ODDS)
+    // 4. WHEEL CONFIGURATION (₹ SIGNS + WEIGHTED ODDS)
     // ================================================================
     const WHEEL_PRIZES = [
-      { label: "1 pt",   points: 1,   color: "#14b8a6", textColor: "#ffffff" },
-      { label: "2 pts",  points: 2,   color: "#f59e0b", textColor: "#1a042e" },
-      { label: "3 pts",  points: 3,   color: "#f97316", textColor: "#1a042e" },
-      { label: "100 pts", points: 100, color: "#10b981", textColor: "#ffffff" },
-      { label: "50 pts", points: 50,  color: "#3b82f6", textColor: "#ffffff" },
-      { label: "20 pts", points: 20,  color: "#ef4444", textColor: "#ffffff" },
-      { label: "1 pt",   points: 1,   color: "#ec4899", textColor: "#ffffff" },
-      { label: "2 pts",  points: 2,   color: "#8b5cf6", textColor: "#ffffff" },
-      { label: "3 pts",  points: 3,   color: "#06b6d4", textColor: "#ffffff" }
+      { label: "₹1",   points: 1,   color: "#14b8a6", textColor: "#ffffff" },
+      { label: "₹2",   points: 2,   color: "#f59e0b", textColor: "#1a042e" },
+      { label: "₹3",   points: 3,   color: "#f97316", textColor: "#1a042e" },
+      { label: "₹100", points: 100, color: "#10b981", textColor: "#ffffff" },
+      { label: "₹50",  points: 50,  color: "#3b82f6", textColor: "#ffffff" },
+      { label: "₹20",  points: 20,  color: "#ef4444", textColor: "#ffffff" },
+      { label: "₹1",   points: 1,   color: "#ec4899", textColor: "#ffffff" },
+      { label: "₹2",   points: 2,   color: "#8b5cf6", textColor: "#ffffff" },
+      { label: "₹3",   points: 3,   color: "#06b6d4", textColor: "#ffffff" }
     ];
 
     const PRIZE_WEIGHTS = { 1: 30, 2: 30, 3: 25, 20: 10, 50: 4, 100: 1 };
@@ -2220,7 +2220,7 @@
     });
 
     // ================================================================
-    // 15. REFERRAL MODAL & SYSTEM
+    // 15. REFERRAL MODAL & SYSTEM (+25 PTS)
     // ================================================================
     btnRefer.addEventListener('click', async () => {
       if (!currentUser) return;
