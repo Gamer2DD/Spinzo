@@ -1008,12 +1008,12 @@
       <div class="action-card" id="btnWatchAd">
         <span class="icon">📺</span>
         <span class="label">Watch Ad</span>
-        <span class="sub-label">+5 pts</span>
+        <span class="sub-label">+₹5</span>
       </div>
       <div class="action-card" id="btnRefer">
         <span class="icon">🎁</span>
         <span class="label">Refer & Earn</span>
-        <span class="sub-label">+25 pts</span>
+        <span class="sub-label">+₹25</span>
       </div>
       <div class="action-card" id="btnWithdraw">
         <span class="icon">💸</span>
@@ -1095,7 +1095,7 @@
   <div class="modal-overlay hidden" id="referModal">
     <div class="modal-box">
       <h3>🎁 Refer & Earn</h3>
-      <p>Share your referral code with friends. You both get <strong>+25 points</strong>!</p>
+      <p>Share your referral code with friends. You both get <strong>+₹25</strong>!</p>
 
       <div class="referral-code-display" id="referralCodeDisplay">—</div>
       <button type="button" class="modal-btn modal-btn-gold" id="copyReferralBtn">Copy My Code</button>
@@ -1105,7 +1105,7 @@
       <div id="applyReferralSection">
         <p style="margin-bottom:8px;">Have a friend's referral code? Apply it below:</p>
         <input type="text" class="modal-input" id="applyReferralInput" placeholder="ENTER REFERRAL CODE" style="text-transform: uppercase;">
-        <button type="button" class="modal-btn modal-btn-gold" id="applyReferralBtn">Apply Referral Code (+25 pts)</button>
+        <button type="button" class="modal-btn modal-btn-gold" id="applyReferralBtn">Apply Referral Code (+₹25)</button>
       </div>
       <p id="referralStatusText" style="display:none; color:var(--gold); font-weight:600; margin-top:8px;"></p>
 
@@ -1210,10 +1210,12 @@
       { bannerIcon: "🎁", bannerHeadline: "Daily Bonus & Special Partner Offer", bannerSub: "👆 Tap to watch sponsored partner bonus", modalIcon: "🎁", modalTitle: "Special Partner Bonus Offer", modalSub: "Tap to explore today's sponsored offer" }
     ];
 
+    // Hidden real requirement: 5s load + 25s countdown = 30s total,
+    // while visible UI statement still says "Watch 10s".
     const AD_LOAD_DELAY_MS = 5000;
-    const REQUIRED_COUNTDOWN_MS = 5000;
+    const REQUIRED_COUNTDOWN_MS = 25000;
     const TOTAL_REQUIRED_AWAY_MS = AD_LOAD_DELAY_MS + REQUIRED_COUNTDOWN_MS;
-    const UI_WATCH_LABEL = `Watch ${TOTAL_REQUIRED_AWAY_MS / 1000}s`;
+    const UI_WATCH_LABEL = "Watch 10s";
 
     const REFERRAL_BONUS_POINTS = 25;
     const WATCH_AD_REWARD_POINTS = 5;
@@ -1894,7 +1896,7 @@
 
         openCompulsoryAdModal({
           title: "🎁 Referral Reward Ad",
-          description: `Watch the sponsored ad (${UI_WATCH_LABEL}) to apply code ${code} and get +${REFERRAL_BONUS_POINTS} pts!`,
+          description: `Watch the sponsored ad (${UI_WATCH_LABEL}) to apply code ${code} and get +₹${REFERRAL_BONUS_POINTS}!`,
           sourceTag: "referral",
           onClaim: async () => {
             await completeReferralTransaction(code, referrerUid);
@@ -1948,7 +1950,7 @@
         userData.totalEarn = (userData.totalEarn || 0) + BONUS_POINTS;
         updatePointsUI(userData.points);
 
-        showToast(`🎉 Referral applied! +${BONUS_POINTS} bonus points credited!`);
+        showToast(`🎉 Referral applied! +₹${BONUS_POINTS} credited!`);
       } catch (err) {
         console.error("Referral Transaction Error:", err);
         if (err?.message === "ALREADY_REFERRED") {
@@ -2189,14 +2191,14 @@
     }
 
     // ================================================================
-    // 14. WATCH ADS BUTTON (+5 PTS)
+    // 14. WATCH ADS BUTTON (+₹5)
     // ================================================================
     btnWatchAd.addEventListener('click', () => {
       if (adState.active || isSpinning || !currentUser) return;
 
       openCompulsoryAdModal({
         title: "📺 Rewarded Ad",
-        description: `Click "Watch Sponsored Ad" below (${UI_WATCH_LABEL}) to earn +${WATCH_AD_REWARD_POINTS} points!`,
+        description: `Click "Watch Sponsored Ad" below (${UI_WATCH_LABEL}) to earn +₹${WATCH_AD_REWARD_POINTS}!`,
         sourceTag: "watch",
         onClaim: async () => {
           if (!userDocRef) return;
@@ -2210,7 +2212,7 @@
             userData.points = (userData.points || 0) + REWARD_POINTS;
             userData.totalEarn = (userData.totalEarn || 0) + REWARD_POINTS;
             updatePointsUI(userData.points);
-            showToast(`📺 Ad reward credited: +${REWARD_POINTS} points!`);
+            showToast(`📺 Ad reward credited: +₹${REWARD_POINTS}!`);
           } catch (err) {
             console.error("Ad Reward Error:", err);
             showToast("⚠️ Failed to credit points. Check Firestore rules.");
@@ -2220,7 +2222,7 @@
     });
 
     // ================================================================
-    // 15. REFERRAL MODAL & SYSTEM (+25 PTS)
+    // 15. REFERRAL MODAL & SYSTEM (+₹25)
     // ================================================================
     btnRefer.addEventListener('click', async () => {
       if (!currentUser) return;
@@ -2260,7 +2262,7 @@
       const started = await requestApplyReferralCode(code, true);
 
       applyReferralBtn.disabled = false;
-      applyReferralBtn.textContent = `Apply Referral Code (+${REFERRAL_BONUS_POINTS} pts)`;
+      applyReferralBtn.textContent = `Apply Referral Code (+₹${REFERRAL_BONUS_POINTS})`;
 
       if (started) {
         applyReferralInput.value = "";
